@@ -1,0 +1,1135 @@
+{
+  "capturedAt": "2026-12-03T14:57:18.688Z",
+  "rows": [
+    {
+      "model": "SGL",
+      "primaryStatus": "ok",
+      "supplementalStatus": "rate_limited",
+      "primarySeconds": 4.153,
+      "supplementalSeconds": 5.807,
+      "primaryRank": 10,
+      "dualRank": 10,
+      "primary": [
+        {
+          "id": "s2-dcd1966fac88e329986b17ce0b8036b76a229ab3",
+          "title": "Self-supervised Graph Neural Sequential Recommendation with Disentangling Long and Short-Term Interest",
+          "externalIds": {
+            "DBLP": "journals/tors/HeYYS26",
+            "DOI": "10.1145/3723173",
+            "CorpusId": 277142961
+          },
+          "paperUrl": "https://doi.org/10.1145/3723173"
+        },
+        {
+          "id": "s2-6034691c5f14042a75a19043ce405583a8a7f298",
+          "title": "Self-supervised Graph Convolutional Networks for Multi-criteria Rating Recommendation",
+          "externalIds": {
+            "DBLP": "conf/ijcnn/FengGS25",
+            "DOI": "10.1109/IJCNN64981.2025.11229313",
+            "CorpusId": 283013801
+          },
+          "paperUrl": "https://doi.org/10.1109/IJCNN64981.2025.11229313"
+        },
+        {
+          "id": "s2-68fde50739e72a99582fb8b4593f025b691db3ad",
+          "title": "Multi-modal Knowledge Graph Recommendation based on Self-Supervised Learning",
+          "externalIds": {
+            "DOI": "10.1109/ICFTIC64248.2024.10913022",
+            "CorpusId": 276993183
+          },
+          "paperUrl": "https://doi.org/10.1109/ICFTIC64248.2024.10913022"
+        },
+        {
+          "id": "s2-c43f9a9d37b765630f47a69d44a90ff56aad8da2",
+          "title": "A Self-Supervised Graph Transformer Framework for Explainable Sequential Recommendation on Amazon Beauty Reviews",
+          "externalIds": {
+            "DOI": "10.25124/govita.v1i2.11760",
+            "CorpusId": 291803294
+          },
+          "paperUrl": "https://doi.org/10.25124/govita.v1i2.11760"
+        },
+        {
+          "id": "s2-ae4a52fee24f95c9b2d88e79cd79794f8b26e088",
+          "title": "SMAR: self-supervised mobile application recommendation based on graph convolutional networks",
+          "externalIds": {
+            "DBLP": "journals/ijwis/FuCLPPSL24",
+            "DOI": "10.1108/ijwis-06-2024-0178",
+            "CorpusId": 273416246
+          },
+          "paperUrl": "https://doi.org/10.1108/ijwis-06-2024-0178"
+        },
+        {
+          "id": "s2-160d892d628f413ab18b3f0ec4e50c5dab7a75d8",
+          "title": "Hybrid-Hierarchical Fashion Graph Attention Network for Compatibility-Oriented and Personalized Outfit Recommendation",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2508-11105",
+            "ArXiv": "2508.11105",
+            "DOI": "10.48550/arXiv.2508.11105",
+            "CorpusId": 280671522
+          },
+          "paperUrl": "https://doi.org/10.48550/arXiv.2508.11105"
+        },
+        {
+          "id": "s2-d4000a3a92a994efdb3b3e7b50fac48994984d3f",
+          "title": "MGDSL: Multimodal Graph Denoising and Self-Supervised Learning for Multimedia Recommendation",
+          "externalIds": {
+            "DOI": "10.3390/electronics15122616",
+            "CorpusId": 289367358
+          },
+          "paperUrl": "https://doi.org/10.3390/electronics15122616"
+        },
+        {
+          "id": "s2-77434e9831bf2a9de19a6f2d5cac928ba645fae5",
+          "title": "Self-supervised Graph Disentangled Networks for Review-based Recommendation",
+          "externalIds": {
+            "DBLP": "conf/ijcai/RenZLFWZ23",
+            "DOI": "10.24963/ijcai.2023/254",
+            "CorpusId": 260851364
+          },
+          "paperUrl": "https://doi.org/10.24963/ijcai.2023/254"
+        },
+        {
+          "id": "s2-795a8770ca9118807588ba657290e4d4fc92b071",
+          "title": "SelfGNN: Self-Supervised Graph Neural Networks for Sequential Recommendation",
+          "externalIds": {
+            "DBLP": "conf/sigir/LiuXH24",
+            "ArXiv": "2405.20878",
+            "DOI": "10.1145/3626772.3657716",
+            "CorpusId": 270199663
+          },
+          "paperUrl": "https://doi.org/10.1145/3626772.3657716"
+        },
+        {
+          "id": "s2-75739ed2ddebd7982042f516f407553f8d3110f8",
+          "title": "Self-supervised Graph Learning for Recommendation",
+          "externalIds": {
+            "MAG": "3094605801",
+            "ArXiv": "2010.10783",
+            "DBLP": "conf/sigir/WuWF0CLX21",
+            "DOI": "10.1145/3404835.3462862",
+            "CorpusId": 224814335
+          },
+          "paperUrl": "https://doi.org/10.1145/3404835.3462862"
+        },
+        {
+          "id": "s2-0c0134d77db7234a22a347ff32a2d76e4056dc24",
+          "title": "Knowledge Graph Self-Supervised Rationalization for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2307-02759",
+            "ArXiv": "2307.02759",
+            "DOI": "10.1145/3580305.3599400",
+            "CorpusId": 259360462
+          },
+          "paperUrl": "https://doi.org/10.1145/3580305.3599400"
+        },
+        {
+          "id": "s2-c421b7e56d27bf048d42196092e0ce2caf1d0c84",
+          "title": "Self-supervised graph learning with target-adaptive masking for session-based recommendation",
+          "externalIds": {
+            "DBLP": "journals/jzusc/WangCPS23",
+            "DOI": "10.1631/FITEE.2200137",
+            "CorpusId": 256224239
+          },
+          "paperUrl": "https://doi.org/10.1631/FITEE.2200137"
+        },
+        {
+          "id": "s2-889c9e56e030e4b3483aac239329ffce832818ae",
+          "title": "A self-supervised graph-learning method for reliable-relation identification in social recommendation",
+          "externalIds": {
+            "DBLP": "journals/www/ZhangG25",
+            "DOI": "10.1007/s11280-025-01330-6",
+            "CorpusId": 276276623
+          },
+          "paperUrl": "https://doi.org/10.1007/s11280-025-01330-6"
+        },
+        {
+          "id": "s2-04d96ab6a76aae419fcbe8c01bb582427c1974b4",
+          "title": "A self-supervised graph convolutional model for recommendation with exponential moving average",
+          "externalIds": {
+            "DBLP": "journals/nca/ChenPWLTCH25",
+            "DOI": "10.1007/s00521-024-10933-5",
+            "CorpusId": 275896909
+          },
+          "paperUrl": "https://doi.org/10.1007/s00521-024-10933-5"
+        },
+        {
+          "id": "s2-88875c8102c7a3d79174e643399e7a3fa63319df",
+          "title": "Self-Supervised Group Graph Collaborative Filtering for Group Recommendation",
+          "externalIds": {
+            "DBLP": "conf/wsdm/LiWLY23",
+            "DOI": "10.1145/3539597.3570400",
+            "CorpusId": 257079669
+          },
+          "paperUrl": "https://doi.org/10.1145/3539597.3570400"
+        },
+        {
+          "id": "s2-1c0c84b54f1519d6f9d1a0addef99609763a8726",
+          "title": "Self-Supervised Signed Graph Attention Network for Social Recommendation",
+          "externalIds": {
+            "DBLP": "conf/ijcnn/ZhaoLYYKW23",
+            "DOI": "10.1109/IJCNN54540.2023.10191310",
+            "CorpusId": 260386160
+          },
+          "paperUrl": "https://doi.org/10.1109/IJCNN54540.2023.10191310"
+        },
+        {
+          "id": "s2-8a385ed59f5483c43a1aea15d69a906a84993532",
+          "title": "Graph self-supervised long-tail item augmentation for recommendation",
+          "externalIds": {
+            "DBLP": "journals/nca/WenYL25",
+            "DOI": "10.1007/s00521-025-11279-2",
+            "CorpusId": 278764778
+          },
+          "paperUrl": "https://doi.org/10.1007/s00521-025-11279-2"
+        },
+        {
+          "id": "s2-c7065aa8eb4dec92688dab29cb88cc0aa025c7e2",
+          "title": "Graph Diffusive Self-Supervised Learning for Social Recommendation",
+          "externalIds": {
+            "DBLP": "conf/sigir/LiW24",
+            "DOI": "10.1145/3626772.3657962",
+            "CorpusId": 271114621
+          },
+          "paperUrl": "https://doi.org/10.1145/3626772.3657962"
+        },
+        {
+          "id": "s2-32695b2ad9145bc37c0d4bc4238a1e4e4559ecb3",
+          "title": "Cross-view Self-Supervised Learning with Graph Convolutional Networks for Group Recommendation",
+          "externalIds": {
+            "DBLP": "conf/icpads/LiuWL23",
+            "DOI": "10.1109/ICPADS60453.2023.00216",
+            "CorpusId": 268726533
+          },
+          "paperUrl": "https://doi.org/10.1109/ICPADS60453.2023.00216"
+        },
+        {
+          "id": "s2-f8ff5ee0a6ff71f525390dcc2db380afc226d18e",
+          "title": "Global Self-Supervised Graph Learning for Recommendation",
+          "externalIds": {
+            "DOI": "10.1109/EEBDA60612.2024.10486045",
+            "CorpusId": 269021636
+          },
+          "paperUrl": "https://doi.org/10.1109/EEBDA60612.2024.10486045"
+        }
+      ],
+      "supplemental": [],
+      "mergedTop3": [
+        {
+          "id": "s2-dcd1966fac88e329986b17ce0b8036b76a229ab3",
+          "title": "Self-supervised Graph Neural Sequential Recommendation with Disentangling Long and Short-Term Interest",
+          "externalIds": {
+            "DBLP": "journals/tors/HeYYS26",
+            "DOI": "10.1145/3723173",
+            "CorpusId": 277142961
+          },
+          "paperUrl": "https://doi.org/10.1145/3723173",
+          "origRank": 1,
+          "supRank": null,
+          "querySource": "orig"
+        },
+        {
+          "id": "s2-6034691c5f14042a75a19043ce405583a8a7f298",
+          "title": "Self-supervised Graph Convolutional Networks for Multi-criteria Rating Recommendation",
+          "externalIds": {
+            "DBLP": "conf/ijcnn/FengGS25",
+            "DOI": "10.1109/IJCNN64981.2025.11229313",
+            "CorpusId": 283013801
+          },
+          "paperUrl": "https://doi.org/10.1109/IJCNN64981.2025.11229313",
+          "origRank": 2,
+          "supRank": null,
+          "querySource": "orig"
+        },
+        {
+          "id": "s2-68fde50739e72a99582fb8b4593f025b691db3ad",
+          "title": "Multi-modal Knowledge Graph Recommendation based on Self-Supervised Learning",
+          "externalIds": {
+            "DOI": "10.1109/ICFTIC64248.2024.10913022",
+            "CorpusId": 276993183
+          },
+          "paperUrl": "https://doi.org/10.1109/ICFTIC64248.2024.10913022",
+          "origRank": 3,
+          "supRank": null,
+          "querySource": "orig"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Alibaba-iFashion",
+          "expected": true,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/wujcan/SGL-TensorFlow/blob/main/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/wujcan/SGL-TensorFlow/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/wujcan/SGL-TensorFlow/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2010.10783",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 3.345
+        },
+        {
+          "label": "Gowalla",
+          "expected": false,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/wujcan/SGL-TensorFlow/blob/main/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/wujcan/SGL-TensorFlow/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/wujcan/SGL-TensorFlow/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2010.10783",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 0.921
+        }
+      ]
+    },
+    {
+      "model": "SimGCL",
+      "primaryStatus": "ok",
+      "supplementalStatus": "ok",
+      "primarySeconds": 4.004,
+      "supplementalSeconds": 6.199,
+      "primaryRank": null,
+      "dualRank": null,
+      "primary": [
+        {
+          "id": "s2-595f3f116a0448d82d107290830d06e65b6a96f6",
+          "title": "TagRec: Temporal-Aware Graph Contrastive Learning With Theoretical Augmentation for Sequential Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tkde/PengYZLDWWW25",
+            "DOI": "10.1109/TKDE.2025.3538706",
+            "CorpusId": 276143029
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2025.3538706"
+        },
+        {
+          "id": "s2-90d276b4b0f3e73e6bf61aa094100024e946b481",
+          "title": "A Graph Contrastive Recommendation Model Based on Dual-channel Data Augmentation",
+          "externalIds": {
+            "DBLP": "conf/ijcnn/DuMBBW25",
+            "DOI": "10.1109/IJCNN64981.2025.11228933",
+            "CorpusId": 283013383
+          },
+          "paperUrl": "https://doi.org/10.1109/IJCNN64981.2025.11228933"
+        },
+        {
+          "id": "s2-1f7e58950a55e8f310197dfba3e2f118e841e1ba",
+          "title": "Simplified Graph Contrastive Learning Model Without Augmentation",
+          "externalIds": {
+            "DBLP": "journals/tkde/LinLCWWY25",
+            "DOI": "10.1109/TKDE.2025.3590482",
+            "CorpusId": 280168001
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2025.3590482"
+        },
+        {
+          "id": "s2-4001a668624a8f73a415e93c2211f32547297bda",
+          "title": "Dual-view data augmentation at subgraph level and graph contrastive learning for sequential recommendation",
+          "externalIds": {
+            "DBLP": "journals/ml/MuYQL25",
+            "DOI": "10.1007/s10994-024-06656-2",
+            "CorpusId": 276203092
+          },
+          "paperUrl": "https://doi.org/10.1007/s10994-024-06656-2"
+        },
+        {
+          "id": "s2-3cec5cebdb55acdba641524456d1e6ab1338330a",
+          "title": "Higher-order Enhanced Contrastive-based Graph Anomaly Detection Without Graph Augmentation",
+          "externalIds": {
+            "DBLP": "journals/pr/HuWDJLZ25",
+            "DOI": "10.1016/j.patcog.2025.111666",
+            "CorpusId": 278109478
+          },
+          "paperUrl": "https://doi.org/10.1016/j.patcog.2025.111666"
+        },
+        {
+          "id": "s2-5589de2278ac93bbe2d730b66c7640470b5abea7",
+          "title": "MA-GCL4SR: Improving Graph Contrastive Learning-Based Sequential Recommendation with Model Augmentation",
+          "externalIds": {
+            "DBLP": "journals/tkdd/SangGLZ25",
+            "DOI": "10.1145/3722561",
+            "CorpusId": 276949977
+          },
+          "paperUrl": "https://doi.org/10.1145/3722561"
+        },
+        {
+          "id": "s2-84811b63b076c23bf7675a3f84b3fb7534201424",
+          "title": "Generative Data Augmentation in Graph Contrastive Learning for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2510-09129",
+            "ArXiv": "2510.09129",
+            "DOI": "10.1145/3746252.3761248",
+            "CorpusId": 282056378
+          },
+          "paperUrl": "https://doi.org/10.1145/3746252.3761248"
+        },
+        {
+          "id": "s2-3220304f179720f1ecdd67223f9fa457efc83874",
+          "title": "NLGCL: Naturally Existing Neighbor Layers Graph Contrastive Learning for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2507-07522",
+            "ArXiv": "2507.07522",
+            "DOI": "10.1145/3705328.3748059",
+            "CorpusId": 280284976
+          },
+          "paperUrl": "https://doi.org/10.1145/3705328.3748059"
+        },
+        {
+          "id": "s2-ef559ef288811ac0de882fef84e29ef853d98bd9",
+          "title": "FAGCL: frequency-based augmentation graph contrastive learning for recommendation",
+          "externalIds": {
+            "DBLP": "journals/apin/XuYLLQ25",
+            "DOI": "10.1007/s10489-024-05857-5",
+            "CorpusId": 274397266
+          },
+          "paperUrl": "https://doi.org/10.1007/s10489-024-05857-5"
+        },
+        {
+          "id": "s2-2445c55a67dfc76dd0d14409741532c538877cc6",
+          "title": "AIARec: Adaptive intent-aware augmentation for graph contrastive learning recommendation method",
+          "externalIds": {
+            "DBLP": "journals/kbs/LiuWBFM25",
+            "DOI": "10.1016/j.knosys.2025.114575",
+            "CorpusId": 281879266
+          },
+          "paperUrl": "https://doi.org/10.1016/j.knosys.2025.114575"
+        },
+        {
+          "id": "s2-aff8c87a02ffbf8a1d113d9516c46872bab07576",
+          "title": "Graph Augmentation Empowered Contrastive Learning for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tois/XuLXCT25",
+            "DOI": "10.1145/3677377",
+            "CorpusId": 271179826
+          },
+          "paperUrl": "https://doi.org/10.1145/3677377"
+        },
+        {
+          "id": "s2-2b973cd5882822abeba0c2bc8b1358b29fbb3f2b",
+          "title": "Graph Contrastive Learning via Hierarchical Multiview Enhancement for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tii/LiuXLXWLS25",
+            "DOI": "10.1109/TII.2024.3507185",
+            "CorpusId": 274718279
+          },
+          "paperUrl": "https://doi.org/10.1109/TII.2024.3507185"
+        },
+        {
+          "id": "s2-5022f736d2dfc8209077f78b36f409a047a4b7f3",
+          "title": "Enhancing Graph Contrastive Learning with Reliable and Informative Augmentation for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2409-05633",
+            "ArXiv": "2409.05633",
+            "DOI": "10.1145/3690624.3709214",
+            "CorpusId": 272524095
+          },
+          "paperUrl": "https://doi.org/10.1145/3690624.3709214"
+        },
+        {
+          "id": "s2-8113ac8a7e7a586c2654f995eb4b84768086a618",
+          "title": "Graph contrastive learning for recommendation with generative data augmentation",
+          "externalIds": {
+            "DBLP": "journals/mms/LiWWA24",
+            "DOI": "10.1007/s00530-024-01375-z",
+            "CorpusId": 270317445
+          },
+          "paperUrl": "https://doi.org/10.1007/s00530-024-01375-z"
+        },
+        {
+          "id": "s2-9ef6c31bcf9532d6ca496925ed7de22775daab96",
+          "title": "Structure-Aware and Consistency-Preserved Graph Contrastive Learning without Augmentation",
+          "externalIds": {
+            "DOI": "10.1088/1742-6596/3145/1/012032",
+            "CorpusId": 283425767
+          },
+          "paperUrl": "https://doi.org/10.1088/1742-6596/3145/1/012032"
+        },
+        {
+          "id": "s2-aa4b7934e38383cfd81cd826fc590a93d80d0a27",
+          "title": "Interest-Aware Graph Contrastive Learning for Recommendation With Diffusion-Based Augmentation",
+          "externalIds": {
+            "DBLP": "journals/tkde/JingZWYT26",
+            "DOI": "10.1109/TKDE.2025.3620600",
+            "CorpusId": 282083047
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2025.3620600"
+        },
+        {
+          "id": "s2-02e20486789f3f2c980e9ea553807d1c9bfee1dd",
+          "title": "Multi-Graph Contrastive Learning With LLM-Empowered Semantic Augmentation for E-Commerce Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tce/ChenLLJY26",
+            "DOI": "10.1109/TCE.2025.3606550",
+            "CorpusId": 281158863
+          },
+          "paperUrl": "https://doi.org/10.1109/TCE.2025.3606550"
+        },
+        {
+          "id": "s2-9a44215e1700c29584dbe5355c8e3cf90e88e826",
+          "title": "Distribution-aware hybrid noise augmentation in graph contrastive learning for recommendation",
+          "externalIds": {
+            "DBLP": "journals/eswa/ZhuQWLW24",
+            "DOI": "10.1016/j.eswa.2024.125118",
+            "CorpusId": 271996049
+          },
+          "paperUrl": "https://doi.org/10.1016/j.eswa.2024.125118"
+        },
+        {
+          "id": "s2-6f9f4f8b39739baf7ba0bc875269203ba43bd5b5",
+          "title": "Prompt-Guided Graph Contrastive Learning with Controllable Augmentation and Fine-Grained Preference Modeling for Recommendation",
+          "externalIds": {
+            "DOI": "10.1145/3831685",
+            "CorpusId": 290870370
+          },
+          "paperUrl": "https://doi.org/10.1145/3831685"
+        },
+        {
+          "id": "s2-a2f950a1669b244f3f65ed4fc2b06531b2426837",
+          "title": "Simple Yet Effective Heterogeneous Graph Contrastive Learning for Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tce/SangZWZ25",
+            "DOI": "10.1109/TCE.2025.3570293",
+            "CorpusId": 278671361
+          },
+          "paperUrl": "https://doi.org/10.1109/TCE.2025.3570293"
+        }
+      ],
+      "supplemental": [
+        {
+          "id": "s2-fb2cd0bf170eb94b5f51d70ee42694d86fe9634a",
+          "title": "A GAN-Based Approach Incorporating Dempster-Shafer Theory to Mitigate Rating Noise in Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/digital/BelgacemBKA25",
+            "DOI": "10.3390/digital5040057",
+            "CorpusId": 282256095
+          },
+          "paperUrl": "https://doi.org/10.3390/digital5040057"
+        },
+        {
+          "id": "s2-e134cded7bc8de4b88595a66855d36f8c740a44e",
+          "title": "Contrastive Learning Graph Collaborative Filtering Model Based on Hybrid Negative Sampling",
+          "externalIds": {
+            "DOI": "10.1109/ICRAIC65937.2024.00031",
+            "CorpusId": 279802885
+          },
+          "paperUrl": "https://doi.org/10.1109/ICRAIC65937.2024.00031"
+        },
+        {
+          "id": "s2-1880aaf1551f80fe73c769de26c2a1a11993852c",
+          "title": "High-order spatial connectivity mining over neural graph collaborative filtering for POI recommendation in location-based social networks",
+          "externalIds": {
+            "DBLP": "journals/evs/AcharyaM24",
+            "DOI": "10.1007/s12530-024-09572-x",
+            "CorpusId": 268282650
+          },
+          "paperUrl": "https://doi.org/10.1007/s12530-024-09572-x"
+        },
+        {
+          "id": "s2-806459d8ed4cbdda945cf9d559a396307a185d79",
+          "title": "Federated Cross-Client Collaborative Filtering with Tensor Compressive Learning",
+          "externalIds": {
+            "DBLP": "conf/icassp/Zhang0C0Y25",
+            "DOI": "10.1109/ICASSP49660.2025.10890246",
+            "CorpusId": 276976664
+          },
+          "paperUrl": "https://doi.org/10.1109/ICASSP49660.2025.10890246"
+        },
+        {
+          "id": "s2-4e45ad14df27c2b27ae4c0e555f5426cd8e1e445",
+          "title": "Dynamic Multi-Graph Convolutional Collaborative Filtering Recommendation Method",
+          "externalIds": {
+            "DOI": "10.1109/ECNCT66493.2025.11172525",
+            "CorpusId": 281605817
+          },
+          "paperUrl": "https://doi.org/10.1109/ECNCT66493.2025.11172525"
+        },
+        {
+          "id": "s2-20419999be53b4933eeb410b3d55f6529ba45de0",
+          "title": "Robust learning under natural rating noise for collaborative filtering",
+          "externalIds": {
+            "DOI": "10.1007/s41060-026-01319-y",
+            "CorpusId": 295598646
+          },
+          "paperUrl": "https://doi.org/10.1007/s41060-026-01319-y"
+        },
+        {
+          "id": "s2-3ea6103e538295c59254f230fc99292462868953",
+          "title": "Enhancing Graph Collaborative Filtering via Neighborhood Structure Embedding",
+          "externalIds": {
+            "DBLP": "conf/icdm/JinLX0KCHLZ23",
+            "DOI": "10.1109/ICDM58522.2023.00028",
+            "CorpusId": 267512625
+          },
+          "paperUrl": "https://doi.org/10.1109/ICDM58522.2023.00028"
+        },
+        {
+          "id": "s2-309a6c33751f87e2ca1e46c8d8d13f5fc26b5df9",
+          "title": "NR-GCF: Graph Collaborative Filtering with Improved Noise Resistance",
+          "externalIds": {
+            "DBLP": "conf/cikm/ChenL0SWWZY25",
+            "DOI": "10.1145/3746252.3761342",
+            "CorpusId": 282893457
+          },
+          "paperUrl": "https://doi.org/10.1145/3746252.3761342"
+        },
+        {
+          "id": "s2-67f921dfed7e638f58ec967dc13557108a4f9cd0",
+          "title": "Graph convolutional collaborative filtering recommendation method based on temporal information during node aggregation process",
+          "externalIds": {
+            "DBLP": "journals/jifs/ZhangXZGLZ25",
+            "DOI": "10.3233/JIFS-238307",
+            "CorpusId": 268802719
+          },
+          "paperUrl": "https://doi.org/10.3233/JIFS-238307"
+        },
+        {
+          "id": "s2-de3008da47cd1fa93cef25ee4a54b43e9edf8422",
+          "title": "Understanding Embedding Scaling in Collaborative Filtering",
+          "externalIds": {
+            "ArXiv": "2509.15709",
+            "DBLP": "journals/tmlr/HeKBZY25",
+            "DOI": "10.48550/arXiv.2509.15709",
+            "CorpusId": 281410964
+          },
+          "paperUrl": "https://doi.org/10.48550/arXiv.2509.15709"
+        },
+        {
+          "id": "s2-c63a3e9835653266cc5e99db73349d0fa2def68a",
+          "title": "Higher-Order Smoothness Enhanced Graph Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/tbd/HuangLHG24",
+            "DOI": "10.1109/TBDATA.2024.3453758",
+            "CorpusId": 272383661
+          },
+          "paperUrl": "https://doi.org/10.1109/TBDATA.2024.3453758"
+        },
+        {
+          "id": "s2-a194dae103ce4593a8e15ecb1c1385cef3c60004",
+          "title": "Simplify to the Limit! Embedding-Less Graph Collaborative Filtering for Recommender Systems",
+          "externalIds": {
+            "DBLP": "journals/tois/ZhangZSS25",
+            "DOI": "10.1145/3701230",
+            "CorpusId": 273487561
+          },
+          "paperUrl": "https://doi.org/10.1145/3701230"
+        },
+        {
+          "id": "s2-3c8fba26e95c922d2616ecfb891de2542d01aea8",
+          "title": "Improving Graph Collaborative Filtering via Spike Signal Embedding Perturbation",
+          "externalIds": {
+            "DBLP": "journals/tamd/MaCL24",
+            "DOI": "10.1109/TCDS.2023.3338614",
+            "CorpusId": 265759659
+          },
+          "paperUrl": "https://doi.org/10.1109/TCDS.2023.3338614"
+        },
+        {
+          "id": "s2-329b9f27187d17bd0d8981c7822ab2a6bfb13e35",
+          "title": "Fusion of single-domain contrastive embedding and cross-domain graph collaborative filtering network for recommendation systems",
+          "externalIds": {
+            "DBLP": "journals/ijdsa/HuangZX25",
+            "DOI": "10.1007/s41060-024-00557-2",
+            "CorpusId": 270027558
+          },
+          "paperUrl": "https://doi.org/10.1007/s41060-024-00557-2"
+        },
+        {
+          "id": "s2-608fad922a72e2d8687a7478fdb67f7b543e4f14",
+          "title": "Why Not Collaborative Filtering in Dual View? Bridging Sparse and Dense Models",
+          "externalIds": {
+            "DBLP": "journals/tois/GuoLZ26",
+            "ArXiv": "2601.09286",
+            "DOI": "10.1145/3789509",
+            "CorpusId": 284718338
+          },
+          "paperUrl": "https://doi.org/10.1145/3789509"
+        },
+        {
+          "id": "s2-180b7938958bc30378f73794edb2e4c2846df304",
+          "title": "Objective-Aligned Visual Neural Collaborative Filtering for Item Cold-Start Recommendation: Disentangling Loss from Architecture",
+          "externalIds": {
+            "DOI": "10.48084/etasr.20469",
+            "CorpusId": 292606037
+          },
+          "paperUrl": "https://doi.org/10.48084/etasr.20469"
+        },
+        {
+          "id": "s2-2dffe5283222f09197c54ea8b16319573b97dca4",
+          "title": "Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence",
+          "externalIds": {
+            "ArXiv": "2611.11801",
+            "CorpusId": 295731511
+          },
+          "paperUrl": "https://arxiv.org/abs/2611.11801"
+        },
+        {
+          "id": "s2-9de46e1d09e5d921377222cdf2fd571d00d70618",
+          "title": "-FedVAE: Detached Posterior-Confidence Gating for Dimension-Wise KL Regularization in Personalized Federated Collaborative Filtering",
+          "externalIds": {
+            "DOI": "10.32604/cmc.2026.086183",
+            "CorpusId": 291820849
+          },
+          "paperUrl": "https://doi.org/10.32604/cmc.2026.086183"
+        },
+        {
+          "id": "s2-c19c6ef776de14b90638ff2b9311ec9bcae7b9c4",
+          "title": "Construction of educational resource system based on mahout collaborative filtering algorithm",
+          "externalIds": {
+            "DBLP": "journals/iajit/Zhu26",
+            "DOI": "10.34028/iajit/23/2/1",
+            "CorpusId": 290967084
+          },
+          "paperUrl": "https://doi.org/10.34028/iajit/23/2/1"
+        },
+        {
+          "id": "s2-62c480a3f0187f2e0df937af2ab4b12a51c67a02",
+          "title": "Collaborative Filtering Based on Diffusion Models: Unveiling the Potential of High-Order Connectivity",
+          "externalIds": {
+            "ArXiv": "2404.14240",
+            "DBLP": "journals/corr/abs-2404-14240",
+            "DOI": "10.1145/3626772.3657742",
+            "CorpusId": 269293824
+          },
+          "paperUrl": "https://doi.org/10.1145/3626772.3657742"
+        }
+      ],
+      "mergedTop3": [
+        {
+          "id": "s2-595f3f116a0448d82d107290830d06e65b6a96f6",
+          "title": "TagRec: Temporal-Aware Graph Contrastive Learning With Theoretical Augmentation for Sequential Recommendation",
+          "externalIds": {
+            "DBLP": "journals/tkde/PengYZLDWWW25",
+            "DOI": "10.1109/TKDE.2025.3538706",
+            "CorpusId": 276143029
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2025.3538706",
+          "origRank": 1,
+          "supRank": null,
+          "querySource": "orig"
+        },
+        {
+          "id": "s2-fb2cd0bf170eb94b5f51d70ee42694d86fe9634a",
+          "title": "A GAN-Based Approach Incorporating Dempster-Shafer Theory to Mitigate Rating Noise in Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/digital/BelgacemBKA25",
+            "DOI": "10.3390/digital5040057",
+            "CorpusId": 282256095
+          },
+          "paperUrl": "https://doi.org/10.3390/digital5040057",
+          "origRank": null,
+          "supRank": 1,
+          "querySource": "sup"
+        },
+        {
+          "id": "s2-90d276b4b0f3e73e6bf61aa094100024e946b481",
+          "title": "A Graph Contrastive Recommendation Model Based on Dual-channel Data Augmentation",
+          "externalIds": {
+            "DBLP": "conf/ijcnn/DuMBBW25",
+            "DOI": "10.1109/IJCNN64981.2025.11228933",
+            "CorpusId": 283013383
+          },
+          "paperUrl": "https://doi.org/10.1109/IJCNN64981.2025.11228933",
+          "origRank": 2,
+          "supRank": null,
+          "querySource": "orig"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Yelp2018",
+          "expected": true,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/Coder-Yu/QRec/blob/master/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/Coder-Yu/QRec/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/Coder-Yu/QRec/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2112.08679",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 4.039
+        },
+        {
+          "label": "Gowalla",
+          "expected": false,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/Coder-Yu/QRec/blob/master/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/Coder-Yu/QRec/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/Coder-Yu/QRec/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2112.08679",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 1.065
+        }
+      ]
+    },
+    {
+      "model": "UltraGCN",
+      "primaryStatus": "ok",
+      "supplementalStatus": "rate_limited",
+      "primarySeconds": 3.906,
+      "supplementalSeconds": 5.753,
+      "primaryRank": null,
+      "dualRank": null,
+      "primary": [
+        {
+          "id": "s2-79d7ba3b0bb8e4a73901c2dac003a3f501b0035c",
+          "title": "Enhancing Graph Collaborative Filtering with FourierKAN Feature Transformation",
+          "externalIds": {
+            "ArXiv": "2406.01034",
+            "DBLP": "conf/cikm/00030000HN25",
+            "DOI": "10.1145/3746252.3760909",
+            "CorpusId": 270218352
+          },
+          "paperUrl": "https://doi.org/10.1145/3746252.3760909"
+        },
+        {
+          "id": "s2-e044522f327d70934bc7a457ce60d63adbe05799",
+          "title": "Unifying Graph Collaborative Filtering and Large Language Models Via Cross-Modal Contrastive Learning for Scalable Recommendation",
+          "externalIds": {
+            "DOI": "10.1109/ICEACE67491.2025.11439400",
+            "CorpusId": 286781474
+          },
+          "paperUrl": "https://doi.org/10.1109/ICEACE67491.2025.11439400"
+        },
+        {
+          "id": "s2-2c0e66a6463ac80e6c8c601b130d4532bff5c787",
+          "title": "MMGCF: Multimodal Graph Collaborative Filtering for Recommendation with Graph Convolutional Networks",
+          "externalIds": {
+            "DBLP": "conf/um/SpilloMMGS26",
+            "DOI": "10.1145/3774935.3806158",
+            "CorpusId": 288875860
+          },
+          "paperUrl": "https://doi.org/10.1145/3774935.3806158"
+        },
+        {
+          "id": "s2-061182b3c63b201aeef85d5cc7c241e75d4ea5c9",
+          "title": "Training-Free and Unbiased Graph Collaborative Filtering for Personalized Recommendations",
+          "externalIds": {
+            "DBLP": "journals/tkde/LiuWWZFZ26",
+            "DOI": "10.1109/TKDE.2026.3669816",
+            "CorpusId": 286279598
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2026.3669816"
+        },
+        {
+          "id": "s2-ac42cb67c0f022821e014cc8b7427e15fb4cd501",
+          "title": "Challenging the Myth of Graph Collaborative Filtering: a Reasoned and Reproducibility-driven Analysis",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2308-00404",
+            "ArXiv": "2308.00404",
+            "DOI": "10.1145/3604915.3609489",
+            "CorpusId": 260350881
+          },
+          "paperUrl": "https://doi.org/10.1145/3604915.3609489"
+        },
+        {
+          "id": "s2-0278c6c90a238e7ad55461c817bde5ae1da572cc",
+          "title": "LLMInit+: Semantic Preservation Regularization for LLM-Initialized Graph Collaborative Filtering",
+          "externalIds": {
+            "DOI": "10.1109/ICIST71072.2026.11727738",
+            "CorpusId": 293860576
+          },
+          "paperUrl": "https://doi.org/10.1109/ICIST71072.2026.11727738"
+        },
+        {
+          "id": "s2-2dffe5283222f09197c54ea8b16319573b97dca4",
+          "title": "Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence",
+          "externalIds": {
+            "ArXiv": "2611.11801",
+            "CorpusId": 295731511
+          },
+          "paperUrl": "https://arxiv.org/abs/2611.11801"
+        },
+        {
+          "id": "s2-a54b81c53b56d1712f3f1b006f049adcb0ac6274",
+          "title": "Memory Is No Longer a Bottleneck: Memory-Efficient Graph Filtering for Scalable Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/tkde/ParkS26",
+            "ArXiv": "2606.21540",
+            "DOI": "10.1109/TKDE.2026.3704986",
+            "CorpusId": 289421147
+          },
+          "paperUrl": "https://doi.org/10.1109/TKDE.2026.3704986"
+        },
+        {
+          "id": "s2-12567b7a4a5bde03dedea1a889644ca36906f8b4",
+          "title": "Highway Service Areas Recommendation System with Collaborative Filtering using Channel Attention Module based Graph Convolutional Neural Network",
+          "externalIds": {
+            "DOI": "10.1109/ICDSIS61070.2024.10594372",
+            "CorpusId": 271295946
+          },
+          "paperUrl": "https://doi.org/10.1109/ICDSIS61070.2024.10594372"
+        },
+        {
+          "id": "s2-e5200d270cd598bb8de95a3f6e1fcd4ac6d8459c",
+          "title": "Light distillation for Incremental Graph Convolution Collaborative Filtering",
+          "externalIds": {
+            "ArXiv": "2505.19810",
+            "DBLP": "journals/corr/abs-2505-19810",
+            "DOI": "10.48550/arXiv.2505.19810",
+            "CorpusId": 278910728
+          },
+          "paperUrl": "https://doi.org/10.48550/arXiv.2505.19810"
+        },
+        {
+          "id": "s2-3ea6103e538295c59254f230fc99292462868953",
+          "title": "Enhancing Graph Collaborative Filtering via Neighborhood Structure Embedding",
+          "externalIds": {
+            "DBLP": "conf/icdm/JinLX0KCHLZ23",
+            "DOI": "10.1109/ICDM58522.2023.00028",
+            "CorpusId": 267512625
+          },
+          "paperUrl": "https://doi.org/10.1109/ICDM58522.2023.00028"
+        },
+        {
+          "id": "s2-3fe92dae73a1d98a52a73c1c46a5be3dafd0c14d",
+          "title": "Improving Graph Collaborative Filtering with Neighborhood-enriched Contrastive Learning",
+          "externalIds": {
+            "ArXiv": "2202.06200",
+            "DBLP": "conf/www/LinTHZ22",
+            "DOI": "10.1145/3485447.3512104",
+            "CorpusId": 246823233
+          },
+          "paperUrl": "https://doi.org/10.1145/3485447.3512104"
+        },
+        {
+          "id": "s2-7ce1c91fd9f0da3b8880a41b29cee257ea32425f",
+          "title": "Efficient Graph Collaborative Filtering via Contrastive Learning",
+          "externalIds": {
+            "DBLP": "journals/sensors/PanC21",
+            "PubMedCentral": "8309583",
+            "DOI": "10.3390/s21144666",
+            "CorpusId": 236212028,
+            "PubMed": "34300404"
+          },
+          "paperUrl": "https://doi.org/10.3390/s21144666"
+        },
+        {
+          "id": "s2-4ee8398db565f28f85095224ac9c982d0bdc527a",
+          "title": "Item-Graph2vec: a Efficient and Effective Approach using Item Co-occurrence Graph Embedding for Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2310-14215",
+            "ArXiv": "2310.14215",
+            "DOI": "10.48550/arXiv.2310.14215",
+            "CorpusId": 264425905
+          },
+          "paperUrl": "https://doi.org/10.48550/arXiv.2310.14215"
+        },
+        {
+          "id": "s2-89f2634813e2ffba2f0787c8ad34cec8398e0277",
+          "title": "Criteria-Aware Graph Filtering: Extremely Fast Yet Accurate Multi-Criteria Recommendation",
+          "externalIds": {
+            "DBLP": "conf/www/ParkYS25",
+            "ArXiv": "2502.09046",
+            "DOI": "10.1145/3696410.3714799",
+            "CorpusId": 276317511
+          },
+          "paperUrl": "https://doi.org/10.1145/3696410.3714799"
+        },
+        {
+          "id": "s2-95b98c88b184d65b366ee513708a4e24adef4634",
+          "title": "Graph Neural Network Collaborative Filtering Recommendation with Integrated Attention Mechanism and Contrastive Learning",
+          "externalIds": {
+            "DOI": "10.1109/DOCS67533.2025.11200896",
+            "CorpusId": 282149721
+          },
+          "paperUrl": "https://doi.org/10.1109/DOCS67533.2025.11200896"
+        },
+        {
+          "id": "s2-b1315212b3c8b0645fb29d1a98b03c5af7a7b0b8",
+          "title": "Neural graph collaborative filtering for privacy preservation based on federated transfer learning",
+          "externalIds": {
+            "DBLP": "journals/el/LiuFWHW22",
+            "DOI": "10.1108/el-06-2022-0141",
+            "CorpusId": 253323620
+          },
+          "paperUrl": "https://doi.org/10.1108/el-06-2022-0141"
+        },
+        {
+          "id": "s2-d08412ae822d7a51ec61223f98f71deccf47244b",
+          "title": "LibRaX: A Scalable FAISS-Based Collaborative Filtering System for Personalized Book Recommendation",
+          "externalIds": {
+            "DOI": "10.22214/ijraset.2025.76519",
+            "CorpusId": 284288834
+          },
+          "paperUrl": "https://doi.org/10.22214/ijraset.2025.76519"
+        },
+        {
+          "id": "s2-902f22179a40f452940ba148e7ff66512080ed5d",
+          "title": "LGNet: Linear Graph Representation for Efficient Cold-Start Recommendations",
+          "externalIds": {
+            "DBLP": "conf/icassp/LiLWLZ25",
+            "DOI": "10.1109/ICASSP49660.2025.10888290",
+            "CorpusId": 276984314
+          },
+          "paperUrl": "https://doi.org/10.1109/ICASSP49660.2025.10888290"
+        },
+        {
+          "id": "s2-24e5ed2744caf9b041a0ec065951d560e3010d6a",
+          "title": "TwinCL: A Twin Graph Contrastive Learning Model for Collaborative Filtering",
+          "externalIds": {
+            "DBLP": "journals/corr/abs-2409-19169",
+            "ArXiv": "2409.19169",
+            "DOI": "10.48550/arXiv.2409.19169",
+            "CorpusId": 272988029
+          },
+          "paperUrl": "https://doi.org/10.48550/arXiv.2409.19169"
+        }
+      ],
+      "supplemental": [],
+      "mergedTop3": [
+        {
+          "id": "s2-79d7ba3b0bb8e4a73901c2dac003a3f501b0035c",
+          "title": "Enhancing Graph Collaborative Filtering with FourierKAN Feature Transformation",
+          "externalIds": {
+            "ArXiv": "2406.01034",
+            "DBLP": "conf/cikm/00030000HN25",
+            "DOI": "10.1145/3746252.3760909",
+            "CorpusId": 270218352
+          },
+          "paperUrl": "https://doi.org/10.1145/3746252.3760909",
+          "origRank": 1,
+          "supRank": null,
+          "querySource": "orig"
+        },
+        {
+          "id": "s2-e044522f327d70934bc7a457ce60d63adbe05799",
+          "title": "Unifying Graph Collaborative Filtering and Large Language Models Via Cross-Modal Contrastive Learning for Scalable Recommendation",
+          "externalIds": {
+            "DOI": "10.1109/ICEACE67491.2025.11439400",
+            "CorpusId": 286781474
+          },
+          "paperUrl": "https://doi.org/10.1109/ICEACE67491.2025.11439400",
+          "origRank": 2,
+          "supRank": null,
+          "querySource": "orig"
+        },
+        {
+          "id": "s2-2c0e66a6463ac80e6c8c601b130d4532bff5c787",
+          "title": "MMGCF: Multimodal Graph Collaborative Filtering for Recommendation with Graph Convolutional Networks",
+          "externalIds": {
+            "DBLP": "conf/um/SpilloMMGS26",
+            "DOI": "10.1145/3774935.3806158",
+            "CorpusId": 288875860
+          },
+          "paperUrl": "https://doi.org/10.1145/3774935.3806158",
+          "origRank": 3,
+          "supRank": null,
+          "querySource": "orig"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Amazon-Book",
+          "expected": true,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/apd10/UltraGCN/blob/main/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/apd10/UltraGCN/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/apd10/UltraGCN/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2110.15114",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 2.708
+        },
+        {
+          "label": "MIND-small",
+          "expected": false,
+          "result": {
+            "ok": true,
+            "supported": false,
+            "sources": [
+              {
+                "url": "https://github.com/apd10/UltraGCN/blob/main/README.md",
+                "status": "已查阅"
+              },
+              {
+                "url": "https://api.github.com/repos/apd10/UltraGCN/contents/configs/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://api.github.com/repos/apd10/UltraGCN/contents/config.yaml",
+                "status": "读取失败"
+              },
+              {
+                "url": "https://arxiv.org/abs/2110.15114",
+                "status": "已查阅"
+              }
+            ]
+          },
+          "seconds": 0.93
+        }
+      ]
+    }
+  ]
+}

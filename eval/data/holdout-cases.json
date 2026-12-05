@@ -1,0 +1,32 @@
+[
+  {
+    "model": "SGL",
+    "title": "Self-supervised Graph Learning for Recommendation",
+    "arxiv": "2010.10783",
+    "repo": "https://github.com/wujcan/SGL-TensorFlow",
+    "dataset": "Alibaba-iFashion",
+    "negative": "Gowalla",
+    "primary": "self supervised graph recommendation fashion outfit interactions",
+    "supplemental": "graph contrastive collaborative filtering Alibaba-iFashion"
+  },
+  {
+    "model": "SimGCL",
+    "title": "Are Graph Augmentations Necessary? Simple Graph Contrastive Learning for Recommendation",
+    "arxiv": "2112.08679",
+    "repo": "https://github.com/Coder-Yu/QRec",
+    "dataset": "Yelp2018",
+    "negative": "Gowalla",
+    "primary": "graph contrastive recommendation Yelp2018 without graph augmentation",
+    "supplemental": "uniform noise embedding collaborative filtering Yelp2018"
+  },
+  {
+    "model": "UltraGCN",
+    "title": "UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation",
+    "arxiv": "2110.15114",
+    "repo": "https://github.com/apd10/UltraGCN",
+    "dataset": "Amazon-Book",
+    "negative": "MIND-small",
+    "primary": "graph collaborative filtering Amazon-Book efficient training",
+    "supplemental": "recommendation Amazon-Book infinite layer graph convolution constraint loss"
+  }
+]

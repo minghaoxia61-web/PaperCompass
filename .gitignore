@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+dist/
+runtime/
+
+# 本地运行时产物
+server/evidence-cache.json
+*.log
+
+# 密钥与本地环境
+.env
+.env.*
+
+# 本地评测原始数据（保留报告 md 与演示用 JSON）
+eval/data/task-*.json
+eval/data/round1/
+outputs/
+
+# IDE / 系统
+.idea/
+.vscode/
+Thumbs.db

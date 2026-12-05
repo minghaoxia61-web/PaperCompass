@@ -1,0 +1,8 @@
+[
+  {"case":"旧题","model":"SGL","arxiv":"2010.10783","title":"Self-supervised Graph Learning for Recommendation","question":"找在 Alibaba-iFashion 评测过的图自监督服装搭配推荐研究，关注从交互图构造自监督信号。"},
+  {"case":"旧题","model":"SimGCL","arxiv":"2112.08679","title":"Are Graph Augmentations Necessary? Simple Graph Contrastive Learning for Recommendation","question":"找在 Yelp2018 上评测过的图对比协同过滤，不构造图增强，改用嵌入中的均匀噪声。"},
+  {"case":"旧题","model":"UltraGCN","arxiv":"2110.15114","title":"UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation","question":"想找 Amazon-Book 上图协同过滤的高效方法，用约束损失近似无限层图卷积，减少消息传播开销。"},
+  {"case":"新题","model":"BERT4Rec","arxiv":"1904.06690","title":"BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer","question":"找在 MovieLens-1M 上做序列推荐的论文，希望用双向 Transformer 和掩码物品训练。","primary":"sequential recommendation bidirectional transformer","supplemental":"recommendation masked items MovieLens-1M"},
+  {"case":"新题","model":"FiBiNET","arxiv":"1905.09433","title":"FiBiNET: Combining Feature Importance and Bilinear feature Interaction for Click-Through Rate Prediction","question":"找用特征重要性和双线性特征交互做点击率预测的论文，要求在 Criteo 上做实验。","primary":"click through rate prediction bilinear feature interaction","supplemental":"feature importance CTR Criteo"},
+  {"case":"新题","model":"TAGNN","arxiv":"2005.02844","title":"TAGNN: Target Attentive Graph Neural Networks for Session-based Recommendation","question":"找在 Diginetica 做会话推荐的论文，使用图神经网络和与目标物品相关的注意力。","primary":"session recommendation target attentive graph neural networks","supplemental":"graph neural networks target attention Diginetica"}
+]

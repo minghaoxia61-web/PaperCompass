@@ -1,0 +1,16 @@
+users=29858 items=40981 train=810128 test=217242
+train.txt sha256=7244696fdeb23911319cf7b689f2e15a3c4c92549c873a5677b44e3f13cc3e62
+test.txt sha256=099a2a73924e4b754dc6efd730d764f492321b53c38eb93298850c83acf57be3
+Epoch 1 [train] BPR loss=0.680478 elapsed=5.14s
+Epoch 2 [train] BPR loss=0.548039 elapsed=7.75s
+Epoch 3 [train] BPR loss=0.385888 elapsed=10.41s
+Epoch 4 [train] BPR loss=0.298925 elapsed=13.12s
+Epoch 5 [train] BPR loss=0.252604 elapsed=15.79s
+Epoch 6 [train] BPR loss=0.224779 elapsed=18.76s
+Epoch 7 [train] BPR loss=0.205218 elapsed=21.50s
+Epoch 8 [train] BPR loss=0.189652 elapsed=24.20s
+Epoch 9 [train] BPR loss=0.180229 elapsed=26.92s
+Epoch 10 [train] BPR loss=0.170686 elapsed=29.65s
+Epoch 11 [train] BPR loss=0.162189 elapsed=32.42s
+Epoch 12 [train] BPR loss=0.156308 elapsed=35.18s
+Epoch 12 [test] Recall@20=0.09741672 NDCG@20=0.08459898 elapsed=36.71s

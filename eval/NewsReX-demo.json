@@ -1,0 +1,471 @@
+{
+  "format": "papercompass-project",
+  "version": 1,
+  "checksum": "776c34a9",
+  "project": {
+    "id": "demo-newsrex",
+    "name": "新闻推荐复现 · 评测快照",
+    "savedAt": 1796037335818,
+    "source": "cache",
+    "searchQuery": "news recommendation MIND",
+    "yearFrom": 2019,
+    "task": {
+      "searchQuery": "news recommendation MIND",
+      "supplementalQuery": "neural news recommendation MIND baseline",
+      "text": "帮我找一篇有官方 PyTorch 实现的新闻推荐论文，我想跑 MIND 数据集。",
+      "yearFrom": 2019,
+      "dataset": "MIND-small",
+      "goalType": "reproduce",
+      "officialCodeOnly": false
+    },
+    "profile": {
+      "interests": [],
+      "techLevel": "intermediate",
+      "preferIntro": false,
+      "weeklyHours": 5,
+      "readIds": [],
+      "favoriteIds": []
+    },
+    "sessionPapers": [
+      {
+        "id": "s2-dbdfd22ec8b71d48ff100819235eff56a4a374a3",
+        "s2PaperId": "dbdfd22ec8b71d48ff100819235eff56a4a374a3",
+        "title": "MIND: A Large-scale Dataset for News Recommendation",
+        "authors": "",
+        "year": 2020,
+        "venue": "Annual Meeting of the Association for Computational Linguistics",
+        "paperUrl": "https://doi.org/10.18653/v1/2020.acl-main.331",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 1,
+        "citationCount": 774,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 1,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 1
+      },
+      {
+        "id": "s2-454d2085407aa11fbbe3e2b6a8ad39037b832791",
+        "s2PaperId": "454d2085407aa11fbbe3e2b6a8ad39037b832791",
+        "title": "Understanding the Relation of User and News Representations in Content-Based Neural News Recommendation",
+        "authors": "",
+        "year": 2022,
+        "venue": "INRA/IWILDS@SIGIR",
+        "paperUrl": "https://doi.org/10.48550/arXiv.2207.14704",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.95,
+        "citationCount": 2,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 2,
+        "from": "sup",
+        "querySource": "sup",
+        "supRank": 1,
+        "origRank": null
+      },
+      {
+        "id": "s2-7f44f9bee752a0cd21eddbc9f18e75847d17c3e9",
+        "s2PaperId": "7f44f9bee752a0cd21eddbc9f18e75847d17c3e9",
+        "title": "Multilinguality in MIND: Advancing Cross-lingual News Recommendation with a Multilingual Dataset",
+        "authors": "",
+        "year": 2025,
+        "venue": "Trans. Recomm. Syst.",
+        "paperUrl": "https://doi.org/10.1145/3777415",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.9,
+        "citationCount": 0,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 3,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 2
+      },
+      {
+        "id": "s2-cf856bba487311de43565a918d02539e2b3c1a77",
+        "s2PaperId": "cf856bba487311de43565a918d02539e2b3c1a77",
+        "title": "Comprehensive Comparative Analysis of the Personalization Diversity Trade-off in News Recommendation Systems",
+        "authors": "",
+        "year": 2026,
+        "venue": "Multidisciplinary Research Journal",
+        "paperUrl": "https://doi.org/10.63635/mrj.v2i2.285",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.85,
+        "citationCount": 0,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 4,
+        "from": "sup",
+        "querySource": "sup",
+        "supRank": 2,
+        "origRank": null
+      },
+      {
+        "id": "s2-f7292c2b801d40c55875206e34509de6852eaf83",
+        "s2PaperId": "f7292c2b801d40c55875206e34509de6852eaf83",
+        "title": "MIND Your Language: A Multilingual Dataset for Cross-lingual News Recommendation",
+        "authors": "",
+        "year": 2024,
+        "venue": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+        "paperUrl": "https://doi.org/10.1145/3626772.3657867",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.8,
+        "citationCount": 21,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 5,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 3
+      },
+      {
+        "id": "s2-f702ca3a70a4ae0e8525f4420161df25f36f65d9",
+        "s2PaperId": "f702ca3a70a4ae0e8525f4420161df25f36f65d9",
+        "title": "NewsReX: An Open-Source Multi-Framework for Neural News Recommendation",
+        "authors": "",
+        "year": 2025,
+        "venue": "Proceedings of the 35th ACM International Conference on Information and Knowledge Management",
+        "paperUrl": "https://doi.org/10.1145/3799682.3840209",
+        "altUrls": ["https://arxiv.org/abs/2508.21572"],
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.75,
+        "citationCount": 0,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "url": "https://github.com/igor17400/NewsReX",
+          "status": "已核验"
+        },
+        "runInstructions": {
+          "url": "https://github.com/igor17400/NewsReX",
+          "status": "已核对运行说明",
+          "summary": "数据集：MIND-small, Japanese｜命令：uv run python src/train.py experiment=mind/nrms framework=jax｜指标：AUC, MRR, NDCG@5, NDCG@10"
+        },
+        "reproEntry": {
+          "url": "https://github.com/igor17400/NewsReX",
+          "status": "已核对运行说明",
+          "note": "数据集：MIND-small, Japanese｜命令：uv run python src/train.py experiment=mind/nrms framework=jax｜指标：AUC, MRR, NDCG@5, NDCG@10"
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 6,
+        "from": "sup",
+        "querySource": "sup",
+        "supRank": 3,
+        "origRank": null,
+        "autoEvidence": {
+          "quotes": [
+            {
+              "field": "dataset",
+              "quote": "We report comprehensive experiments on the MIND-small benchmark with multiple seeds per model and per framework"
+            },
+            {
+              "field": "trainCmd",
+              "quote": "uv run python src/train.py experiment=mind/nrms framework=jax"
+            },
+            {
+              "field": "evalMetric",
+              "quote": "**AUC** — Area Under the ROC Curve\n- **MRR** — Mean Reciprocal Rank\n- **NDCG@5** — Normalized Discounted Cumulative Gain at 5\n- **NDCG@10** — Normalized Discounted Cumulative Gain at 10"
+            }
+          ],
+          "sources": [
+            {
+              "label": "作者仓库 README",
+              "url": "https://github.com/igor17400/NewsReX"
+            }
+          ],
+          "status": "已核对运行说明"
+        }
+      },
+      {
+        "id": "s2-24b6f60e9fb69d87e5c29473311ea7876113d0fd",
+        "s2PaperId": "24b6f60e9fb69d87e5c29473311ea7876113d0fd",
+        "title": "SentiEntityRec: Entity-level sentiment perception graph neural network for news recommendation",
+        "authors": "",
+        "year": 2025,
+        "venue": "Journal of King Saud University: Computer and Information Sciences",
+        "paperUrl": "https://doi.org/10.1007/s44443-025-00087-2",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.7,
+        "citationCount": 13,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 7,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 4
+      },
+      {
+        "id": "s2-02ccec06bd3bc9de545ded57cc2b002eb9b18251",
+        "s2PaperId": "02ccec06bd3bc9de545ded57cc2b002eb9b18251",
+        "title": "Enhancing News Recommendation with Hierarchical LLM Prompting",
+        "authors": "",
+        "year": 2025,
+        "venue": "The Web Conference",
+        "paperUrl": "https://doi.org/10.1145/3701716.3735085",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.6499999999999999,
+        "citationCount": 10,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 8,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 5
+      },
+      {
+        "id": "s2-ea11ff2fc61dcf2ce67a359d8b2ab1d5437b3db7",
+        "s2PaperId": "ea11ff2fc61dcf2ce67a359d8b2ab1d5437b3db7",
+        "title": "Co-NAML-LSTUR: A Combined Model with Attentive Multi-View Learning and Long- and Short-term User Representations for News Recommendation",
+        "authors": "",
+        "year": 2025,
+        "venue": "International Workshop on Multi-disciplinary Trends in Artificial Intelligence",
+        "paperUrl": "https://doi.org/10.1007/978-981-95-4960-3_9",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.6,
+        "citationCount": 6,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 9,
+        "from": "orig",
+        "querySource": "orig",
+        "supRank": null,
+        "origRank": 6
+      },
+      {
+        "id": "s2-dc9b49b89d9fe0e8163f0dac9819316a3bfec78a",
+        "s2PaperId": "dc9b49b89d9fe0e8163f0dac9819316a3bfec78a",
+        "title": "Neural News Recommendation with Collaborative News Encoding and Structural User Encoding",
+        "authors": "",
+        "year": 2021,
+        "venue": "Conference on Empirical Methods in Natural Language Processing",
+        "paperUrl": "https://doi.org/10.48550/arXiv.2109.00750",
+        "abstract": null,
+        "abstractSource": "Semantic Scholar",
+        "topics": [],
+        "searchQuery": "news recommendation MIND",
+        "relevanceScore": 0.55,
+        "citationCount": 29,
+        "difficulty": 3,
+        "difficultyKnown": false,
+        "difficultyRationale": "联网结果未核验难度，按中等处理",
+        "prerequisites": [],
+        "officialCode": {
+          "status": "待核验",
+          "url": null,
+          "note": "联网结果未经人工核验，请打开原文/仓库确认"
+        },
+        "runInstructions": {
+          "url": null,
+          "summary": "联网结果未提供运行说明，待核验",
+          "status": "暂未找到"
+        },
+        "reproEntry": {
+          "status": "待核验",
+          "note": "待人工核验：是否提供推荐实验的训练/评测命令与数据集",
+          "verifiedDate": null
+        },
+        "suggestedSection": null,
+        "suggestedNextStep": null,
+        "apiRank": 10,
+        "from": "sup",
+        "querySource": "sup",
+        "supRank": 6,
+        "origRank": null
+      }
+    ],
+    "feedbackEvents": [],
+    "replications": {},
+    "lastSelectedId": "s2-f702ca3a70a4ae0e8525f4420161df25f36f65d9",
+    "notes": {
+      "s2-f702ca3a70a4ae0e8525f4420161df25f36f65d9": "演示课题使用 T4 归档前十篇。当前摘录中的训练命令使用 JAX，可点击 PyTorch 旁的“查这项”核对作者仓库中的示例。"
+    }
+  }
+}

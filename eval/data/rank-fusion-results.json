@@ -1,0 +1,365 @@
+{
+  "capturedAt": "2026-12-04T03:40:15.034Z",
+  "rows": [
+    {
+      "model": "SGL",
+      "queries": [
+        "graph self-supervised outfit recommendation interaction graph",
+        "contrastive learning interaction graph fashion recommendation Alibaba-iFashion"
+      ],
+      "providers": [
+        "OpenAlex",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 5.86,
+      "sourceRanks": [
+        1,
+        3
+      ],
+      "before": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "Self-supervised Graph Learning for Recommendation",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "Learning Intents behind Interactions with Knowledge Graph for Recommendation",
+            "origRank": null,
+            "supRank": 1
+          },
+          {
+            "title": "XSimGCL: Towards Extremely Simple Graph Contrastive Learning for Recommendation",
+            "origRank": null,
+            "supRank": 2
+          }
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "Self-supervised Graph Learning for Recommendation",
+            "origRank": 1,
+            "supRank": 3
+          },
+          {
+            "title": "Learning Intents behind Interactions with Knowledge Graph for Recommendation",
+            "origRank": 3,
+            "supRank": 1
+          },
+          {
+            "title": "OutfitTransformer: Learning Outfit Representations for Fashion Recommendation",
+            "origRank": 8,
+            "supRank": 6
+          }
+        ]
+      }
+    },
+    {
+      "model": "SimGCL",
+      "queries": [
+        "graph contrastive collaborative filtering uniform embedding noise",
+        "noise-based contrastive learning graph collaborative filtering Yelp2018"
+      ],
+      "providers": [
+        "OpenAlex",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 4.515,
+      "sourceRanks": [
+        null,
+        7
+      ],
+      "before": {
+        "rank": 32,
+        "top3": [
+          {
+            "title": "Simplify to the Limit! Embedding-Less Graph Collaborative Filtering for Recommender Systems",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "GNNCL: A Graph Neural Network Recommendation Model Based on Contrastive Learning",
+            "origRank": null,
+            "supRank": 1
+          },
+          {
+            "title": "SNUNEL: Neighborhood-Enriched Contrastive Learning with Uniform Noise to Improved Collaborative Filtering",
+            "origRank": 2,
+            "supRank": null
+          }
+        ]
+      },
+      "after": {
+        "rank": 18,
+        "top3": [
+          {
+            "title": "Unifying Graph Convolution and Contrastive Learning in Collaborative Filtering",
+            "origRank": 8,
+            "supRank": 2
+          },
+          {
+            "title": "GNNCL: A Graph Neural Network Recommendation Model Based on Contrastive Learning",
+            "origRank": null,
+            "supRank": 1
+          },
+          {
+            "title": "Simplify to the Limit! Embedding-Less Graph Collaborative Filtering for Recommender Systems",
+            "origRank": 1,
+            "supRank": null
+          }
+        ]
+      }
+    },
+    {
+      "model": "UltraGCN",
+      "queries": [
+        "efficient graph collaborative filtering infinite-layer convolution",
+        "constraint loss message passing reduction Amazon-Book"
+      ],
+      "providers": [
+        "OpenAlex",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 5.128,
+      "sourceRanks": [
+        1,
+        null
+      ],
+      "before": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "Layer-refined Graph Convolutional Networks for Recommendation",
+            "origRank": 2,
+            "supRank": null
+          },
+          {
+            "title": "ITEM: Improving Training and Evaluation of Message-Passing based GNNs for top-k recommendation",
+            "origRank": null,
+            "supRank": 2
+          }
+        ]
+      },
+      "after": {
+        "rank": 3,
+        "top3": [
+          {
+            "title": "ITEM: Improving Training and Evaluation of Message-Passing based GNNs for top-k recommendation",
+            "origRank": null,
+            "supRank": 2
+          },
+          {
+            "title": "Efficient Hyperbolic Graph Transformer for Collaborative Filtering",
+            "origRank": 3,
+            "supRank": null
+          },
+          {
+            "title": "UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation",
+            "origRank": 1,
+            "supRank": null
+          }
+        ]
+      }
+    },
+    {
+      "model": "BERT4Rec",
+      "queries": [
+        "bidirectional Transformer sequential recommendation masked item training",
+        "masked item modeling transformer sequential recommender MovieLens-1M"
+      ],
+      "providers": [
+        "Semantic Scholar",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 2.965,
+      "sourceRanks": [
+        1,
+        1
+      ],
+      "before": {
+        "rank": 2,
+        "top3": [
+          {
+            "title": "Text-based Multi-pair Contrastive Learning Bidirectional Transformer for Sequential Recommendation *",
+            "origRank": 2,
+            "supRank": null
+          },
+          {
+            "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "STRec: Sparse Transformer for Sequential Recommendations",
+            "origRank": null,
+            "supRank": 2
+          }
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+            "origRank": 1,
+            "supRank": 1
+          },
+          {
+            "title": "Text-based Multi-pair Contrastive Learning Bidirectional Transformer for Sequential Recommendation *",
+            "origRank": 2,
+            "supRank": null
+          },
+          {
+            "title": "Hybrid transformer-based recommender system with LLM-assisted semantic modeling for sequential and federated learning",
+            "origRank": null,
+            "supRank": 3
+          }
+        ]
+      }
+    },
+    {
+      "model": "FiBiNET",
+      "queries": [
+        "feature importance bilinear feature interaction click-through rate prediction",
+        "field-aware factorization machine second-order feature interaction CTR prediction Criteo"
+      ],
+      "providers": [
+        "Semantic Scholar",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 3.174,
+      "sourceRanks": [
+        1,
+        11
+      ],
+      "before": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "FiBiNET: combining feature importance and bilinear feature interaction for click-through rate prediction",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "FLSEST: CTR model based on important features and soft threshold",
+            "origRank": 3,
+            "supRank": null
+          },
+          {
+            "title": "Feature Aware and Bilinear Feature Equal Interaction Network for Click-Through Rate Prediction",
+            "origRank": 2,
+            "supRank": null
+          }
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "FiBiNET: combining feature importance and bilinear feature interaction for click-through rate prediction",
+            "origRank": 1,
+            "supRank": 11
+          },
+          {
+            "title": "FLSEST: CTR model based on important features and soft threshold",
+            "origRank": 3,
+            "supRank": null
+          },
+          {
+            "title": "FINAL: Factorized Interaction Layer for CTR Prediction",
+            "origRank": null,
+            "supRank": 3
+          }
+        ]
+      }
+    },
+    {
+      "model": "TAGNN",
+      "queries": [
+        "graph neural network session-based recommendation target attention",
+        "target-aware attention graph session recommendation Diginetica"
+      ],
+      "providers": [
+        "Semantic Scholar",
+        "OpenAlex"
+      ],
+      "branchSizes": [
+        20,
+        20
+      ],
+      "seconds": 3.419,
+      "sourceRanks": [
+        2,
+        1
+      ],
+      "before": {
+        "rank": 3,
+        "top3": [
+          {
+            "title": "Graph Context Target Attention Graph Neural Network for Session-based Recommendation",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "Context-Aware and Click Session-Based Graph Pattern Mining With Recommendations for Smart EMS Through AI",
+            "origRank": null,
+            "supRank": 2
+          },
+          {
+            "title": "TAGNN: Target Attentive Graph Neural Networks for Session-based Recommendation",
+            "origRank": null,
+            "supRank": 1
+          }
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "top3": [
+          {
+            "title": "TAGNN: Target Attentive Graph Neural Networks for Session-based Recommendation",
+            "origRank": 2,
+            "supRank": 1
+          },
+          {
+            "title": "Graph Context Target Attention Graph Neural Network for Session-based Recommendation",
+            "origRank": 1,
+            "supRank": null
+          },
+          {
+            "title": "Context-Aware and Click Session-Based Graph Pattern Mining With Recommendations for Smart EMS Through AI",
+            "origRank": null,
+            "supRank": 2
+          }
+        ]
+      }
+    }
+  ]
+}

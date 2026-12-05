@@ -1,0 +1,92 @@
+[
+  {
+    "paper": "NewsReX",
+    "url": "https://github.com/igor17400/NewsReX",
+    "quotes": [
+      {
+        "field": "dataset",
+        "quote": "We report comprehensive experiments on the MIND-small benchmark with multiple seeds per model and per framework"
+      },
+      {
+        "field": "trainCmd",
+        "quote": "uv run python src/train.py experiment=mind/nrms framework=jax"
+      },
+      {
+        "field": "evalMetric",
+        "quote": "**AUC** — Area Under the ROC Curve\n- **MRR** — Mean Reciprocal Rank\n- **NDCG@5** — Normalized Discounted Cumulative Gain at 5\n- **NDCG@10** — Normalized Discounted Cumulative Gain at 10"
+      }
+    ],
+    "labels": [
+      {
+        "field": "dataset",
+        "label": "MIND-small",
+        "supported": true
+      },
+      {
+        "field": "dataset",
+        "label": "MIND-large",
+        "supported": false
+      },
+      {
+        "field": "trainCmd",
+        "label": "JAX",
+        "supported": true
+      },
+      {
+        "field": "trainCmd",
+        "label": "PyTorch",
+        "supported": false
+      },
+      {
+        "field": "evalMetric",
+        "label": "NDCG@10",
+        "supported": true
+      },
+      {
+        "field": "evalMetric",
+        "label": "NDCG@20",
+        "supported": false
+      }
+    ]
+  },
+  {
+    "paper": "LISRec",
+    "url": "https://github.com/NEUIR/LISRec",
+    "quotes": [
+      {
+        "field": "dataset",
+        "quote": "We utilize the Amazon Product 2014 and Yelp 2020 datasets."
+      },
+      {
+        "field": "trainCmd",
+        "quote": "bash scripts/train_mfilter.sh"
+      },
+      {
+        "field": "trainCmd",
+        "quote": "bash scripts/train_mrec.sh"
+      }
+    ],
+    "labels": [
+      {
+        "field": "dataset",
+        "label": "Amazon Product 2014",
+        "supported": true
+      },
+      {
+        "field": "dataset",
+        "label": "Amazon-Book",
+        "supported": false
+      },
+      {
+        "field": "dataset",
+        "label": "Yelp 2020",
+        "supported": true
+      },
+      {
+        "field": "evalMetric",
+        "label": "NDCG@10",
+        "supported": false
+      }
+    ]
+  }
+]

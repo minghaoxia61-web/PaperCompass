@@ -1,0 +1,229 @@
+{
+  "format": "papercompass-project",
+  "version": 1,
+  "checksum": "8a9fe340",
+  "project": {
+    "id": "proj_mx7ojf5mm255",
+    "name": "LightGCN · Gowalla 真实数据实验",
+    "savedAt": 1796309907322,
+    "profile": {
+      "interests": [],
+      "techLevel": "intermediate",
+      "preferIntro": false,
+      "weeklyHours": 5,
+      "readIds": [],
+      "favoriteIds": []
+    },
+    "task": {
+      "searchQuery": "LightGCN Gowalla",
+      "supplementalQuery": null,
+      "text": "帮我找一篇有官方 PyTorch 实现的新闻推荐论文，我想跑 MIND 数据集。",
+      "yearFrom": 2019,
+      "dataset": "Gowalla",
+      "goalType": "reproduce",
+      "officialCodeOnly": false
+    },
+    "sessionPapers": [
+      {
+        "id": "lightgcn-2020",
+        "title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+        "authors": "Xiangnan He, Kuan Deng, Xiang Wang, Yan Li, Yongdong Zhang, Meng Wang",
+        "venue": "SIGIR 2020",
+        "year": 2020,
+        "paperUrl": "https://arxiv.org/abs/2002.02126",
+        "abstractSource": "arXiv:2002.02126",
+        "abstract": "简化图卷积推荐模型 NGCF：去掉特征变换和非线性激活，仅保留最关键的邻域聚合，得到更轻量、性能更好的 LightGCN。",
+        "researchQuestion": "图卷积推荐模型中哪些组件是必要的？去掉特征变换和非线性后性能会怎样？",
+        "coreMethod": "对用户-物品二部图做 L 层加权邻域聚合（无非线性），各层 embedding 加权平均作为最终表示，用 BPR 损失训练。",
+        "experimentalSetup": "在 Yelp2018、Amazon-Book、Gowalla 等 3 个数据集上与 NGCF、BPR-MF、PinSage 等对比 Recall / NDCG。",
+        "conclusion": "简化后的 LightGCN 在所有数据集上显著优于 NGCF，说明非线性设计对协同过滤并非必要。",
+        "prerequisites": [
+          "BPR 损失",
+          "图神经网络基本概念"
+        ],
+        "topics": [
+          "推荐系统基础方法",
+          "论文复现与可解释推荐"
+        ],
+        "difficulty": 2,
+        "difficultyRationale": "模型极简、论文短、消融分析清晰，官方代码量小，是图推荐方向的经典入门与复现首选。",
+        "officialCode": {
+          "url": "https://github.com/kuandeng/LightGCN",
+          "status": "已核验",
+          "note": "第二作者 Kuan Deng 维护的官方仓库（TensorFlow 实现）",
+          "verifiedDate": "2026-11-25"
+        },
+        "runInstructions": {
+          "url": "https://github.com/kuandeng/LightGCN#readme",
+          "summary": "README 给出数据下载（gulcehub 数据）与单条训练命令，README 即运行说明",
+          "status": "已核验",
+          "verifiedDate": "2026-11-25"
+        },
+        "reproEntry": {
+          "status": "已核验",
+          "note": "README 提供推荐实验运行入口：数据下载 + 单条训练命令（python run.py），输出 Recall@20/NDCG@20",
+          "verifiedDate": "2026-11-25"
+        },
+        "suggestedSection": "第 3 节 LightGCN（3.1–3.3）",
+        "suggestedNextStep": "读完后在 Yelp2018 上跑一遍官方代码，对比论文 Table 3 的 Recall@20",
+        "topicsEvidence": [
+          "推荐系统基础方法"
+        ]
+      }
+    ],
+    "source": "snapshot",
+    "searchQuery": "LightGCN Gowalla",
+    "searchQueries": null,
+    "searchPartial": false,
+    "yearFrom": 2019,
+    "featureSnapshot": {
+      "lightgcn-2020": {
+        "paperId": "lightgcn-2020",
+        "topic": 0,
+        "difficulty": 0.75,
+        "code": 1,
+        "run": 1,
+        "recency": 0.5,
+        "meta": {
+          "topicMatched": [],
+          "difficulty": {
+            "score": 0.75,
+            "paperDifficultyNorm": 0.25,
+            "target": 0.5,
+            "label": "较易"
+          },
+          "code": {
+            "score": 1,
+            "status": "已核验",
+            "url": "https://github.com/kuandeng/LightGCN",
+            "note": "第二作者 Kuan Deng 维护的官方仓库（TensorFlow 实现）"
+          },
+          "run": {
+            "score": 1,
+            "status": "已核验",
+            "url": "https://github.com/kuandeng/LightGCN#readme",
+            "summary": "README 给出数据下载（gulcehub 数据）与单条训练命令，README 即运行说明"
+          },
+          "recency": {
+            "score": 0.5,
+            "label": "中等"
+          }
+        }
+      }
+    },
+    "feedbackEvents": [],
+    "notes": {},
+    "replications": {
+      "lightgcn-2020": {
+        "paperId": "lightgcn-2020",
+        "title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+        "paperUrl": "https://arxiv.org/abs/2002.02126",
+        "sources": [
+          {
+            "label": "官方仓库",
+            "url": "https://github.com/kuandeng/LightGCN"
+          },
+          {
+            "label": "运行说明",
+            "url": "https://github.com/kuandeng/LightGCN#readme"
+          }
+        ],
+        "evidence": "README 给出数据下载（gulcehub 数据）与单条训练命令，README 即运行说明",
+        "dataset": "Gowalla",
+        "command": "python scripts/reproduce-lightgcn.py gowalla --epochs 12 --batch-size 16384 --threads 8 --seed 42",
+        "metric": "Recall@20、NDCG@20",
+        "environment": "Windows CPU · Python 3.12 · PyTorch 2.15.0+cpu",
+        "result": "Recall@20=0.09741672，NDCG@20=0.08459898。",
+        "notes": "作者固定划分与全物品排序。使用单种子、12 轮和批大小 16,384。原文表 3 的 NDCG@20 为 0.1555，相差 -0.07090102。两次训练条件有差异。",
+        "logImport": {
+          "text": "users=29858 items=40981 train=810128 test=217242\ntrain.txt sha256=7244696fdeb23911319cf7b689f2e15a3c4c92549c873a5677b44e3f13cc3e62\ntest.txt sha256=099a2a73924e4b754dc6efd730d764f492321b53c38eb93298850c83acf57be3\nEpoch 1 [train] BPR loss=0.680478 elapsed=5.14s\nEpoch 2 [train] BPR loss=0.548039 elapsed=7.75s\nEpoch 3 [train] BPR loss=0.385888 elapsed=10.41s\nEpoch 4 [train] BPR loss=0.298925 elapsed=13.12s\nEpoch 5 [train] BPR loss=0.252604 elapsed=15.79s\nEpoch 6 [train] BPR loss=0.224779 elapsed=18.76s\nEpoch 7 [train] BPR loss=0.205218 elapsed=21.50s\nEpoch 8 [train] BPR loss=0.189652 elapsed=24.20s\nEpoch 9 [train] BPR loss=0.180229 elapsed=26.92s\nEpoch 10 [train] BPR loss=0.170686 elapsed=29.65s\nEpoch 11 [train] BPR loss=0.162189 elapsed=32.42s\nEpoch 12 [train] BPR loss=0.156308 elapsed=35.18s\nEpoch 12 [test] Recall@20=0.09741672 NDCG@20=0.08459898 elapsed=36.71s\n",
+          "selectedId": "15-37-0",
+          "selection": {
+            "id": "15-37-0",
+            "line": 16,
+            "raw": "Epoch 12 [test] Recall@20=0.09741672 NDCG@20=0.08459898 elapsed=36.71s",
+            "epoch": "12",
+            "phase": "test",
+            "stage": "轮次记录",
+            "metric": "NDCG@20",
+            "value": "0.08459898",
+            "needsCutoff": false,
+            "cutoffSource": "日志"
+          },
+          "referenceId": "lightgcn-2020-source-0",
+          "conditions": {
+            "version": "NGCF 版",
+            "split": "NGCF 作者发布的固定划分",
+            "protocol": "全部未交互物品",
+            "trainingEpochs": "12",
+            "batchSize": "16384",
+            "earlyStopping": "固定训练 12 轮"
+          },
+          "referenceSnapshot": {
+            "id": "lightgcn-2020-source-0",
+            "paperId": "lightgcn-2020",
+            "dataset": "Gowalla",
+            "version": "NGCF 版",
+            "split": "NGCF 作者发布的固定划分",
+            "protocol": "全部未交互物品",
+            "metric": "NDCG@20",
+            "value": "0.1555",
+            "location": "表 3 · 三层 LightGCN",
+            "url": "https://arxiv.org/html/2002.02126#S4.T3",
+            "title": "LightGCN",
+            "trainingEpochs": "约 1000（论文典型收敛轮数）",
+            "batchSize": "1024（论文默认）",
+            "earlyStopping": "沿用 NGCF 的验证和早停策略",
+            "trainingUrl": "https://arxiv.org/html/2002.02126#S4.SS1.SSS2"
+          }
+        },
+        "updatedAt": 1796309907206,
+        "runs": [
+          {
+            "id": "15-37-0",
+            "line": 16,
+            "raw": "Epoch 12 [test] Recall@20=0.09741672 NDCG@20=0.08459898 elapsed=36.71s",
+            "epoch": "12",
+            "phase": "test",
+            "stage": "轮次记录",
+            "metric": "NDCG@20",
+            "value": "0.08459898",
+            "needsCutoff": false,
+            "cutoffSource": "日志",
+            "version": "NGCF 版",
+            "split": "NGCF 作者发布的固定划分",
+            "protocol": "全部未交互物品",
+            "dataset": "Gowalla",
+            "command": "python scripts/reproduce-lightgcn.py gowalla --epochs 12 --batch-size 16384 --threads 8 --seed 42",
+            "environment": "Windows CPU · Python 3.12 · PyTorch 2.15.0+cpu",
+            "result": "Recall@20=0.09741672，NDCG@20=0.08459898。",
+            "notes": "作者固定划分与全物品排序。使用单种子、12 轮和批大小 16,384。原文表 3 的 NDCG@20 为 0.1555，相差 -0.07090102。两次训练条件有差异。",
+            "savedAt": 1796309907206,
+            "trainingEpochs": "12",
+            "batchSize": "16384",
+            "earlyStopping": "固定训练 12 轮",
+            "reference": {
+              "id": "lightgcn-2020-source-0",
+              "paperId": "lightgcn-2020",
+              "dataset": "Gowalla",
+              "version": "NGCF 版",
+              "split": "NGCF 作者发布的固定划分",
+              "protocol": "全部未交互物品",
+              "metric": "NDCG@20",
+              "value": "0.1555",
+              "location": "表 3 · 三层 LightGCN",
+              "url": "https://arxiv.org/html/2002.02126#S4.T3",
+              "title": "LightGCN",
+              "trainingEpochs": "约 1000（论文典型收敛轮数）",
+              "batchSize": "1024（论文默认）",
+              "earlyStopping": "沿用 NGCF 的验证和早停策略",
+              "trainingUrl": "https://arxiv.org/html/2002.02126#S4.SS1.SSS2"
+            }
+          }
+        ]
+      }
+    },
+    "lastSelectedId": null,
+    "exportSelection": null
+  }
+}

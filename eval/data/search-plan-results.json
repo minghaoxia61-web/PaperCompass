@@ -1,0 +1,1009 @@
+{
+  "capturedAt": "2026-12-03T15:47:23.831Z",
+  "rows": [
+    {
+      "model": "SGL",
+      "group": "旧题",
+      "parseSource": "llm",
+      "parseSeconds": 4.726,
+      "baseline": {
+        "queries": [
+          {
+            "query": "self supervised graph recommendation fashion outfit interactions",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "graph contrastive collaborative filtering Alibaba-iFashion",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 6.141,
+        "status": "ok",
+        "rawRank": 19,
+        "baseRank": 40,
+        "rank": 40,
+        "candidateCount": 40,
+        "top3": [
+          {
+            "id": "s2-dcd1966fac88e329986b17ce0b8036b76a229ab3",
+            "title": "Self-supervised Graph Neural Sequential Recommendation with Disentangling Long and Short-Term Interest",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-48c8d2f98a1b0104aaf45189843911603c09d871",
+            "title": "Dual-level graph contrastive collaborative filtering",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-6034691c5f14042a75a19043ce405583a8a7f298",
+            "title": "Self-supervised Graph Convolutional Networks for Multi-criteria Rating Recommendation",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "structured": {
+        "queries": [
+          {
+            "query": "graph self-supervised outfit recommendation interaction graph",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "contrastive learning interaction graph fashion recommendation Alibaba-iFashion",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 3.686,
+        "status": "ok",
+        "rawRank": 6,
+        "baseRank": 7,
+        "rank": 7,
+        "candidateCount": 39,
+        "top3": [
+          {
+            "id": "s2-8a385ed59f5483c43a1aea15d69a906a84993532",
+            "title": "Graph self-supervised long-tail item augmentation for recommendation",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-795a8770ca9118807588ba657290e4d4fc92b071",
+            "title": "SelfGNN: Self-Supervised Graph Neural Networks for Sequential Recommendation",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W3129482887",
+            "title": "Learning Intents behind Interactions with Knowledge Graph for Recommendation",
+            "conditions": [
+              {
+                "label": "Alibaba-iFashion",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "SimGCL",
+      "group": "旧题",
+      "parseSource": "llm",
+      "parseSeconds": 4.034,
+      "structured": {
+        "queries": [
+          {
+            "query": "graph contrastive collaborative filtering uniform embedding noise",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "noise-based contrastive learning graph collaborative filtering Yelp2018",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 4.7,
+        "status": "ok",
+        "rawRank": 13,
+        "baseRank": 36,
+        "rank": 37,
+        "candidateCount": 38,
+        "top3": [
+          {
+            "id": "s2-e134cded7bc8de4b88595a66855d36f8c740a44e",
+            "title": "Contrastive Learning Graph Collaborative Filtering Model Based on Hybrid Negative Sampling",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W4391883935",
+            "title": "GNNCL: A Graph Neural Network Recommendation Model Based on Contrastive Learning",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          },
+          {
+            "id": "s2-e1ef6b9b7ab9df3b256bfbe7ad9db91adb456231",
+            "title": "Multi-Behavior Hypergraph Contrastive-Enhanced Transformer for Recommender Systems",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "queries": [
+          {
+            "query": "graph contrastive recommendation Yelp2018 without graph augmentation",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "uniform noise embedding collaborative filtering Yelp2018",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 5.297,
+        "status": "ok",
+        "rawRank": null,
+        "baseRank": null,
+        "rank": null,
+        "candidateCount": 40,
+        "top3": [
+          {
+            "id": "s2-595f3f116a0448d82d107290830d06e65b6a96f6",
+            "title": "TagRec: Temporal-Aware Graph Contrastive Learning With Theoretical Augmentation for Sequential Recommendation",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-fb2cd0bf170eb94b5f51d70ee42694d86fe9634a",
+            "title": "A GAN-Based Approach Incorporating Dempster-Shafer Theory to Mitigate Rating Noise in Collaborative Filtering",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-90d276b4b0f3e73e6bf61aa094100024e946b481",
+            "title": "A Graph Contrastive Recommendation Model Based on Dual-channel Data Augmentation",
+            "conditions": [
+              {
+                "label": "Yelp2018",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "UltraGCN",
+      "group": "旧题",
+      "parseSource": "llm",
+      "parseSeconds": 3.443,
+      "baseline": {
+        "queries": [
+          {
+            "query": "graph collaborative filtering Amazon-Book efficient training",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "recommendation Amazon-Book infinite layer graph convolution constraint loss",
+            "ok": true,
+            "reason": null,
+            "count": 5,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 9.215,
+        "status": "ok",
+        "rawRank": 2,
+        "baseRank": 3,
+        "rank": 3,
+        "candidateCount": 24,
+        "top3": [
+          {
+            "id": "s2-79d7ba3b0bb8e4a73901c2dac003a3f501b0035c",
+            "title": "Enhancing Graph Collaborative Filtering with FourierKAN Feature Transformation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-e044522f327d70934bc7a457ce60d63adbe05799",
+            "title": "Unifying Graph Collaborative Filtering and Large Language Models Via Cross-Modal Contrastive Learning for Scalable Recommendation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-17be6098c6dba71eef609b3d45cf63a073c94221",
+            "title": "UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "structured": {
+        "queries": [
+          {
+            "query": "efficient graph collaborative filtering infinite-layer convolution",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              },
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "constraint loss message passing reduction Amazon-Book",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 6.736,
+        "status": "ok",
+        "rawRank": 1,
+        "baseRank": 1,
+        "rank": 1,
+        "candidateCount": 40,
+        "top3": [
+          {
+            "id": "openalex-W3211143493",
+            "title": "UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W4385270524",
+            "title": "Layer-refined Graph Convolutional Networks for Recommendation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W4400611227",
+            "title": "ITEM: Improving Training and Evaluation of Message-Passing based GNNs for top-k recommendation",
+            "conditions": [
+              {
+                "label": "Amazon-Book",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "BERT4Rec",
+      "group": "新题",
+      "parseSource": "llm",
+      "parseSeconds": 3.663,
+      "structured": {
+        "queries": [
+          {
+            "query": "bidirectional Transformer sequential recommendation masked item training",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              },
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "masked item modeling transformer sequential recommender MovieLens-1M",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 7.94,
+        "status": "ok",
+        "rawRank": 1,
+        "baseRank": 2,
+        "rank": 2,
+        "candidateCount": 33,
+        "top3": [
+          {
+            "id": "openalex-W4306317705",
+            "title": "Contrastive Learning with Bidirectional Transformers for Sequential Recommendation",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W2984100107",
+            "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W4386729350",
+            "title": "STRec: Sparse Transformer for Sequential Recommendations",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "queries": [
+          {
+            "query": "sequential recommendation bidirectional transformer",
+            "ok": false,
+            "reason": "rate_limited",
+            "count": 0,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              }
+            ]
+          },
+          {
+            "query": "recommendation masked items MovieLens-1M",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 7.988,
+        "status": "ok",
+        "rawRank": null,
+        "baseRank": null,
+        "rank": null,
+        "candidateCount": 20,
+        "top3": [
+          {
+            "id": "s2-b6ebed0edf57da86aa1d0ba991fc84d46ef78502",
+            "title": "Do LLMs Memorize Recommendation Datasets? A Preliminary Study on MovieLens-1M",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          },
+          {
+            "id": "s2-d72711ef3df698a2164dd4447dfd780d27c58a0b",
+            "title": "See the Movie, Hear the Song, Read the Book: Extending MovieLens-1M, Last.fm-2K, and DBbook with Multimodal Data",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          },
+          {
+            "id": "s2-45148d98017c92caaeb8c5eb79f1775689633de2",
+            "title": "Optimizing User Recommendations with Variational Autoencoders: Insights from MovieLens-1M and BookCrossing Datasets",
+            "conditions": [
+              {
+                "label": "MovieLens-1M",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "FiBiNET",
+      "group": "新题",
+      "parseSource": "llm",
+      "parseSeconds": 1.783,
+      "baseline": {
+        "queries": [
+          {
+            "query": "click through rate prediction bilinear feature interaction",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "feature importance CTR Criteo",
+            "ok": false,
+            "reason": "rate_limited",
+            "count": 0,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              }
+            ]
+          }
+        ],
+        "seconds": 8.114,
+        "status": "ok",
+        "rawRank": 1,
+        "baseRank": 2,
+        "rank": 2,
+        "candidateCount": 19,
+        "top3": [
+          {
+            "id": "s2-44ec1747cba3ec1f342bbeef9816042855f7ca78",
+            "title": "Deep Double Towers Click Through Rate Prediction Model with Multi-Head Bilinear Fusion",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          },
+          {
+            "id": "s2-37908e8b2a6ff6d6592c9ee98afe824cf4100eaa",
+            "title": "FiBiNET: combining feature importance and bilinear feature interaction for click-through rate prediction",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-55d28b4b358428197ffd68e914129c16b1e9659c",
+            "title": "Feature Aware and Bilinear Feature Equal Interaction Network for Click-Through Rate Prediction",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "structured": {
+        "queries": [
+          {
+            "query": "feature importance bilinear feature interaction click-through rate prediction",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              },
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "field-aware factorization machine second-order feature interaction CTR prediction Criteo",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 5.407,
+        "status": "ok",
+        "rawRank": 1,
+        "baseRank": 1,
+        "rank": 1,
+        "candidateCount": 38,
+        "top3": [
+          {
+            "id": "openalex-W2946044191",
+            "title": "FiBiNET: combining feature importance and bilinear feature interaction for click-through rate prediction",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W3104067163",
+            "title": "Feature Aware and Bilinear Feature Equal Interaction Network for Click-Through Rate Prediction",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W2604662567",
+            "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+            "conditions": [
+              {
+                "label": "Criteo",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TAGNN",
+      "group": "新题",
+      "parseSource": "llm",
+      "parseSeconds": 3.288,
+      "structured": {
+        "queries": [
+          {
+            "query": "graph neural network session-based recommendation target attention",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": false,
+                "reason": "rate_limited"
+              },
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "target-aware attention graph session recommendation Diginetica",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "OpenAlex",
+            "attempts": [
+              {
+                "provider": "OpenAlex",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 5.608,
+        "status": "ok",
+        "rawRank": 2,
+        "baseRank": 3,
+        "rank": 3,
+        "candidateCount": 31,
+        "top3": [
+          {
+            "id": "openalex-W4383502845",
+            "title": "Graph Context Target Attention Graph Neural Network for Session-based Recommendation",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "openalex-W4380480155",
+            "title": "Context-Aware and Click Session-Based Graph Pattern Mining With Recommendations for Smart EMS Through AI",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": true
+              }
+            ]
+          },
+          {
+            "id": "openalex-W3021402147",
+            "title": "TAGNN: Target Attentive Graph Neural Networks for Session-based Recommendation",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "queries": [
+          {
+            "query": "session recommendation target attentive graph neural networks",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "query": "graph neural networks target attention Diginetica",
+            "ok": true,
+            "reason": null,
+            "count": 20,
+            "provider": "Semantic Scholar",
+            "attempts": [
+              {
+                "provider": "Semantic Scholar",
+                "ok": true,
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "seconds": 5.066,
+        "status": "ok",
+        "rawRank": 1,
+        "baseRank": 2,
+        "rank": 2,
+        "candidateCount": 40,
+        "top3": [
+          {
+            "id": "s2-20c4882d63558015ed91aec419c18c6af74f699f",
+            "title": "Transformers are Graph Neural Networks",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-aac77c36a9a5c24aa135538c32950096e59ba442",
+            "title": "TAGNN: Target Attentive Graph Neural Networks for Session-based Recommendation",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          },
+          {
+            "id": "s2-e1ce900fc8b7d2577ea4135f23fdca22773cf0df",
+            "title": "BotMHG: a hybrid deep learning-based graphical approach to detect botnets using graph neural networks and graph attention networks on topological and temporal features",
+            "conditions": [
+              {
+                "label": "Diginetica",
+                "ok": false,
+                "quote": "",
+                "url": "",
+                "mentioned": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

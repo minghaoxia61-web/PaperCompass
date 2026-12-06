@@ -1,7 +1,7 @@
 {
   "format": "papercompass-project",
   "version": 1,
-  "checksum": "776c34a9",
+  "checksum": "285be55d",
   "project": {
     "id": "demo-newsrex",
     "name": "新闻推荐复现 · 评测快照",
@@ -240,7 +240,9 @@
         "year": 2025,
         "venue": "Proceedings of the 35th ACM International Conference on Information and Knowledge Management",
         "paperUrl": "https://doi.org/10.1145/3799682.3840209",
-        "altUrls": ["https://arxiv.org/abs/2508.21572"],
+        "altUrls": [
+          "https://arxiv.org/abs/2508.21572"
+        ],
         "abstract": null,
         "abstractSource": "Semantic Scholar",
         "topics": [],

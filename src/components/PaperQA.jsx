@@ -67,9 +67,9 @@ export default function PaperQA({ paper }) {
     })
     setBusy(false)
     if (result.ok) {
-      Object.assign(loadingItem, { role: 'assistant', text: result.answer, sources: result.sources || [] })
+      Object.assign(loadingItem, { loading: false, text: result.answer, sources: result.sources || [] })
     } else {
-      Object.assign(loadingItem, { role: 'assistant', text: '', error: ERROR_LABEL[result.reason] || `问答服务异常（${result.reason}）；论文详情与证据不受影响。` })
+      Object.assign(loadingItem, { loading: false, text: '', error: ERROR_LABEL[result.reason] || `问答服务异常（${result.reason}）；论文详情与证据不受影响。` })
     }
     save()
   }

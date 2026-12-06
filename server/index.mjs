@@ -439,7 +439,7 @@ function buildFeedbackPrompt({ text, currentTask }) {
   ].join('\n')
 }
 
-async function callLLM(messages, timeoutMs = LLM_TIMEOUT_MS) {
+async function callLLM(messages, timeoutMs = LLM_TIMEOUT_MS, jsonMode = true) {
   if (!LLM_API_BASE || !LLM_API_KEY) {
     const err = new Error('no_api_key')
     err.code = 'NO_KEY'
@@ -455,7 +455,7 @@ async function callLLM(messages, timeoutMs = LLM_TIMEOUT_MS) {
         model: LLM_MODEL,
         messages,
         temperature: 0.1,
-        response_format: { type: 'json_object' },
+        ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
       }),
       signal: ctrl.signal,
     })
@@ -467,6 +467,50 @@ async function callLLM(messages, timeoutMs = LLM_TIMEOUT_MS) {
   } finally {
     clearTimeout(timer)
   }
+}
+
+// ---------- 问这篇论文：材料全部来自前端已保存的记录，回答必须标注出处或标「待核对」 ----------
+const QA_TIMEOUT_MS = Math.max(Number(process.env.QA_LLM_TIMEOUT_MS || 30000), LLM_TIMEOUT_MS)
+const QA_SYSTEM_PROMPT = '你是论文复现助教。仅依据用户给出的「材料」回答问题。规则：1) 涉及数据集、评测指标、代码、命令的判断，必须在句末用 [S编号] 标注出处，编号只能取自材料末尾的「来源列表」，不得编造；2) 材料中没有依据的判断写「待核对」，并明确指出应核对的具体项目（例如：核对仓库 README 是否包含目标数据集的训练命令）；3) 禁止编造 URL、论文内容或实验数字；4) 用简体中文回答，分点、每点一句话，总长不超过 300 字。'
+
+// 来源列表：只从已有记录中选择（论文原文 / 备用链接 / 官方仓库 / 运行入口 / 自动证据来源）
+function buildAskSources(paper, autoEv) {
+  const seen = new Set()
+  const sources = []
+  const put = (label, url) => {
+    if (!url || seen.has(url) || sources.length >= 8) return
+    seen.add(url)
+    sources.push({ tag: `S${sources.length + 1}`, label, url })
+  }
+  if (paper.paperUrl) put('论文原文', paper.paperUrl)
+  for (const u of paper.altUrls || []) put(/arxiv\.org/.test(u) ? 'arXiv 预印本' : '备用链接', u)
+  if (paper.officialCode?.url) put('官方仓库', paper.officialCode.url)
+  if (autoEv?.reproEntry?.url) put('运行入口', autoEv.reproEntry.url)
+  for (const s of autoEv?.sources || []) put(s?.label || '证据来源', s?.url)
+  return sources
+}
+
+function buildAskPrompt({ paper, autoEv, human, target, question, sources }) {
+  const L = []
+  L.push(`【论文】《${paper.title}》${paper.year ? `（${paper.year}${paper.venue ? '，' + paper.venue : ''}）` : ''}`)
+  if (paper.abstract) L.push(`摘要节选：${String(paper.abstract).slice(0, 600)}`)
+  const t = target || {}
+  L.push(`【目标条件】用户原话：${(t.text || '未提供').slice(0, 300)}；目标类型：${t.goalType || '未指定'}${t.dataset ? `；指定数据集：${t.dataset}` : ''}；硬条件只看官方代码：${t.officialCodeOnly ? '是' : '否'}`)
+  L.push('【已保存证据】')
+  if (autoEv) {
+    L.push(`- 自动证据状态：${autoEv.status || '未知'}`)
+    for (const q of autoEv.quotes || []) L.push(`- ${q.field === 'dataset' ? '数据集' : q.field === 'trainCmd' ? '训练命令' : q.field === 'evalMetric' ? '指标' : '算力'}引用：「${String(q.quote || '').slice(0, 200)}」`)
+    if (autoEv.reproEntry?.note) L.push(`- 复现入口：${String(autoEv.reproEntry.note).slice(0, 200)}`)
+    if (!autoEv.quotes?.length && !autoEv.reproEntry?.note) L.push('- （自动证据无有效引用，相关字段均为待核对）')
+  } else {
+    L.push('- （尚未进行自动证据查询：数据集/命令/指标均为待核对）')
+  }
+  if (human) {
+    L.push(`- 人工复现记录（状态：${human.status || '已保存'}）：${[human.dataset && `数据集=${human.dataset}`, human.command && `命令=${human.command}`, human.metric && `指标=${human.metric}`, human.environment && `环境=${human.environment}`, human.result && `结果=${human.result}`].filter(Boolean).join('；') || '仅登记，无细节'}`)
+  }
+  L.push(`【来源列表】${sources.map((s) => `${s.tag}=${s.label} ${s.url}`).join('；') || '（无可用外链来源）'}`)
+  L.push(`【问题】${question}`)
+  return L.join('\n')
 }
 
 const SYSTEM_PROMPT = '你是科研论文推荐系统的需求解析 Agent。只输出一个 JSON 对象，禁止输出任何解释、markdown 代码块标记或多余文字。所有取值必须符合用户给出的枚举。'
@@ -613,6 +657,40 @@ export function createServer() {
         } catch (e) {
           const reason = e.name === 'AbortError' ? 'search_timeout' : `search_error:${e.message}`
           console.log(`[server] /api/papers/search-multi 失败：${reason}`)
+          return sendJSON(res, 200, { ok: false, reason })
+        }
+      })
+      return
+    }
+    // 「问这篇论文」：材料 = 论文信息 + 目标条件 + 已保存证据（前端传入），失败不阻塞详情浏览
+    if (req.method === 'POST' && req.url === '/api/papers/ask') {
+      let raw = ''
+      req.on('data', (c) => {
+        raw += c
+        if (raw.length > 200_000) req.destroy()
+      })
+      req.on('end', async () => {
+        let body = null
+        try {
+          body = JSON.parse(raw)
+        } catch {
+          return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
+        }
+        const paper = body?.paper
+        const question = typeof body?.question === 'string' ? body.question.trim() : ''
+        if (!paper?.title || !question || question.length > 600) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
+        const autoEv = body.autoEvidence || null
+        const sources = buildAskSources(paper, autoEv)
+        const messages = [
+          { role: 'system', content: QA_SYSTEM_PROMPT },
+          { role: 'user', content: buildAskPrompt({ paper, autoEv, human: body.humanEvidence || null, target: body.target || {}, question, sources }) },
+        ]
+        try {
+          const answer = await callLLM(messages, QA_TIMEOUT_MS, false)
+          return sendJSON(res, 200, { ok: true, answer: answer.trim(), sources })
+        } catch (e) {
+          const reason = e.code === 'NO_KEY' ? 'llm_not_configured' : e.name === 'AbortError' ? 'llm_timeout' : `llm_error:${e.message}`
+          console.log(`[server] /api/papers/ask 失败：${reason}（论文：${String(paper.title).slice(0, 40)}）`)
           return sendJSON(res, 200, { ok: false, reason })
         }
       })

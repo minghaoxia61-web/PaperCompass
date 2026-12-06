@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { useApp, actions, SKIP_REASONS } from '../lib/store.jsx'
 import { reproEntryFeature, VERIFIED_STATUSES } from '../lib/scoring.js'
 import { isHumanEvidence } from '../lib/evidence.js'
+import PaperQA from './PaperQA.jsx'
 
 function Badge({ children, tone = 'slate' }) {
   const tones = {
@@ -268,6 +269,8 @@ export default function PaperCard({ item, role, explanation, matchInfo, openPane
             {finderState?.phase === 'running' ? '查找证据中…' : '查找复现证据'}
           </button>
         )}
+
+        <PaperQA paper={paper} />
         {onToggleCompare && (
           <button
             className={`px-4 py-2 rounded-full text-sm border transition ${inCompare ? 'bg-ink text-paper border-ink' : 'border-ink/15 text-ink-soft hover:border-copper hover:text-copper'}`}

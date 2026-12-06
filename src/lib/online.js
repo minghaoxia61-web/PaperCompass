@@ -1,3 +1,23 @@
+// 「问这篇论文」客户端：材料与问题一起发给服务端，失败时返回结构化原因（不抛错）
+export async function askPaper(payload) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 45000) // 服务端 LLM 超时 30s + 余量
+  try {
+    const res = await fetch('/api/papers/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal,
+    })
+    if (!res.ok) return { ok: false, reason: `http_${res.status}` }
+    return await res.json()
+  } catch (e) {
+    return { ok: false, reason: e.name === 'AbortError' ? 'llm_timeout' : 'network_error' }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 // 联网召回客户端：走本地服务端 /api/papers/search（Semantic Scholar 代理，凭证在后端）
 const SEARCH_TIMEOUT_MS = 32000 // 双查询串行 + 合并，比单查询更慢，放宽超时
 

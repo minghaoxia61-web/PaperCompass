@@ -34,6 +34,7 @@ function EvidenceRow({ label, status, url, note }) {
 }
 
 // EvidenceForm 已抽为共享组件 src/components/EvidenceForm.jsx
+import PaperQA from './PaperQA.jsx'
 
 export default function DetailPanel({ paperId, onClose, openExplain }) {
   const { state } = useApp()
@@ -147,6 +148,8 @@ export default function DetailPanel({ paperId, onClose, openExplain }) {
             </a>
           )}
         </div>
+
+        <PaperQA paper={paper} />
       </div>
     </div>
   )

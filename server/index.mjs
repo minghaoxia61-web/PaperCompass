@@ -31,7 +31,7 @@ function loadEnvFile() {
     /* 没有 .env 也能运行 */
   }
 }
-loadEnvFile()
+if (!process.env.VERCEL) loadEnvFile()
 
 const LLM_API_BASE = (process.env.LLM_API_BASE || '').replace(/\/+$/, '')
 const LLM_API_KEY = process.env.LLM_API_KEY || ''
@@ -541,239 +541,241 @@ function sendJSON(res, status, payload) {
 }
 
 export function createServer() {
-  return http.createServer(async (req, res) => {
-    // CORS：允许本地前端开发端口直接调用
-    res.setHeader('Access-Control-Allow-Origin', '*')
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204)
-      return res.end()
-    }
-    if (req.method === 'GET' && req.url === '/api/health') {
-      return sendJSON(res, 200, {
-        ok: true,
-        release:packageInfo.version,
-        llm: Boolean(LLM_API_BASE && LLM_API_KEY),
-        model: LLM_MODEL,
-        s2: Boolean(S2_API_KEY), // 无 key 也能用公共端点（共享限流，可能偶发失败）
-      })
-    }
-    if (req.method === 'POST' && req.url === '/api/papers/lookup') {
-      let raw = ''
-      req.on('data', chunk => {
-        raw += chunk
-        if (raw.length > 4096) req.destroy()
-      })
-      req.on('end', async () => {
-        let input
-        try { input = readPaperLookup(JSON.parse(raw)?.query) } catch {}
-        if (!input) return sendJSON(res, 400, {ok:false, reason:'bad_request'})
-        const result = await findPaper(input, {fields:S2_FIELDS,
-          headers:S2_API_KEY ? {'x-api-key':S2_API_KEY} : {}, mapPaper:mapS2Paper})
-        return sendJSON(res, 200, result)
-      })
-      return
-    }
-    if (req.method === 'POST' && req.url === '/api/papers/search') {
-      let raw = ''
-      req.on('data', (c) => {
-        raw += c
-        if (raw.length > 50_000) req.destroy()
-      })
-      req.on('end', async () => {
-        let body = null
-        try {
-          body = JSON.parse(raw)
-        } catch {
-          return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
-        }
-        const input = validateSearchInput(body)
-        if (!input) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
-        try {
-          const r = await runSearchBranch(input.query, input.yearFrom,
-            body.structured===true ? ['Semantic Scholar','OpenAlex'] : ['Semantic Scholar'])
-          const status={query:input.query,ok:r.ok,reason:r.reason ?? null,count:r.papers?.length || 0,provider:r.provider,attempts:r.attempts}
-          if (!r.ok) return sendJSON(res, 200, { ok: false, reason: r.reason,queries:[status] })
-          return sendJSON(res, 200, { ok: true, source: r.provider, total: r.total, papers: r.papers,queries:[status] })
-        } catch (e) {
-          const reason = e.name === 'AbortError' ? 'search_timeout' : `search_error:${e.message}`
-          console.log(`[server] /api/papers/search 失败：${reason}`)
-          return sendJSON(res, 200, { ok: false, reason })
-        }
-      })
-      return
-    }
-    // 双查询检索：主查询 + 补充查询（方法名+数据集名+baseline），轮询交错合并去重。
-    // 两路独立记录结果；任一路有论文即可返回，并保留另一路的错误状态
-    if (req.method === 'POST' && req.url === '/api/papers/search-multi') {
-      let raw = ''
-      req.on('data', (c) => {
-        raw += c
-        if (raw.length > 50_000) req.destroy()
-      })
-      req.on('end', async () => {
-        let body = null
-        try {
-          body = JSON.parse(raw)
-        } catch {
-          return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
-        }
-        const queries = Array.isArray(body?.queries)
-          ? body.queries.filter((q) => typeof q === 'string' && q.trim().length >= 2 && q.trim().length <= 200).map((q) => q.trim()).slice(0, 2)
-          : []
-        if (!queries.length) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
-        let yearFrom = null
-        if (body.yearFrom != null) {
-          const y = Number(body.yearFrom)
-          if (Number.isInteger(y) && y >= 1990 && y <= 2030) yearFrom = y
-        }
-        try {
-          const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-          const results = []
-          for (const [i, q] of queries.entries()) {
-            if (i > 0 && (body.structured!==true || results[0].provider==='OpenAlex')) await sleep(1500)
-            const providers = body.structured===true
-              ? (i===0 ? ['Semantic Scholar','OpenAlex'] : ['OpenAlex','Semantic Scholar'])
-              : ['Semantic Scholar']
-            results.push(await runSearchBranch(q,yearFrom,providers))
-          }
-          const queriesStatus = queries.map((q, i) => ({
-            query: q,
-            ok: results[i].ok,
-            reason: results[i].reason ?? null,
-            count: results[i].ok ? results[i].papers.length : 0,
-            provider: results[i].provider,
-            attempts: results[i].attempts,
-          }))
-          const partial=results.some(result=>!result.ok)
-          const failure=results.find(result=>!result.ok)
-          const merge = body.structured===true ? mergeRankedSearches : mergeS2Searches
-          const papers=merge(results[0]?.papers || [], results[1]?.papers || [])
-          if (!papers.length && failure) {
-            return sendJSON(res,200,{ok:false,reason:failure.reason,queries:queriesStatus,partial})
-          }
-          return sendJSON(res, 200, { ok: true, source: 'semanticscholar', queries: queriesStatus, partial, total: papers.length, papers })
-        } catch (e) {
-          const reason = e.name === 'AbortError' ? 'search_timeout' : `search_error:${e.message}`
-          console.log(`[server] /api/papers/search-multi 失败：${reason}`)
-          return sendJSON(res, 200, { ok: false, reason })
-        }
-      })
-      return
-    }
-    // 「问这篇论文」：材料 = 论文信息 + 目标条件 + 已保存证据（前端传入），失败不阻塞详情浏览
-    if (req.method === 'POST' && req.url === '/api/papers/ask') {
-      let raw = ''
-      req.on('data', (c) => {
-        raw += c
-        if (raw.length > 200_000) req.destroy()
-      })
-      req.on('end', async () => {
-        let body = null
-        try {
-          body = JSON.parse(raw)
-        } catch {
-          return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
-        }
-        const paper = body?.paper
-        const question = typeof body?.question === 'string' ? body.question.trim() : ''
-        if (!paper?.title || !question || question.length > 600) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
-        const autoEv = body.autoEvidence || null
-        const sources = buildAskSources(paper, autoEv)
-        const messages = [
-          { role: 'system', content: QA_SYSTEM_PROMPT },
-          { role: 'user', content: buildAskPrompt({ paper, autoEv, human: body.humanEvidence || null, target: body.target || {}, question, sources }) },
-        ]
-        try {
-          const answer = await callLLM(messages, QA_TIMEOUT_MS, false)
-          return sendJSON(res, 200, { ok: true, answer: answer.trim(), sources })
-        } catch (e) {
-          const reason = e.code === 'NO_KEY' ? 'llm_not_configured' : e.name === 'AbortError' ? 'llm_timeout' : `llm_error:${e.message}`
-          console.log(`[server] /api/papers/ask 失败：${reason}（论文：${String(paper.title).slice(0, 40)}）`)
-          return sendJSON(res, 200, { ok: false, reason })
-        }
-      })
-      return
-    }
-    if (req.method === 'POST' && req.url === '/api/parse') {
-      let raw = ''
-      req.on('data', (c) => {
-        raw += c
-        if (raw.length > 200_000) req.destroy()
-      })
-      req.on('end', async () => {
-        let body = null
-        try {
-          body = JSON.parse(raw)
-        } catch {
-          return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
-        }
-        if (!body || typeof body.text !== 'string') {
-          return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
-        }
-        try {
-          const result = await handleParse(body)
-          return sendJSON(res, 200, result)
-        } catch (e) {
-          const reason =
-            e.code === 'NO_KEY'
-              ? 'no_api_key'
-              : e.name === 'AbortError'
-                ? 'llm_timeout'
-                : e.message === 'invalid_json' || e.message === 'invalid_shape'
-                  ? 'invalid_output'
-                  : `llm_error:${e.message}`
-          console.log(`[server] /api/parse 回退：${reason}`)
-          return sendJSON(res, 200, { ok: false, reason })
-        }
-      })
-      return
-    }
-    if (req.method === 'POST' && ['/api/evidence/find','/api/evidence/condition'].includes(req.url)) {
-      let raw = ''
-      req.on('data', (c) => (raw += c))
-      req.on('end', async () => {
-        try {
-          const body = JSON.parse(raw || '{}')
-          const result = req.url === '/api/evidence/condition'
-            ? {ok:true, ...await targetedLookup(body,fetchTextLimited,handleEvidenceFind)}
-            : await handleEvidenceFind(body)
-          return sendJSON(res, 200, result)
-        } catch (e) {
-          const reason = e.name === 'AbortError' ? 'evidence_timeout' : `evidence_error:${e.message}`
-          console.log(`[server] /api/evidence/find 失败：${reason}`)
-          return sendJSON(res, 200, { ok: false, reason })
-        }
-      })
-      return
-    }
-    // FunctionWeb can mount webdist separately. A standard Vite build also runs from this process.
-    if (req.method === 'GET' && !req.url.startsWith('/api/')) {
+  return http.createServer(handleRequest)
+}
+
+export async function handleRequest(req, res) {
+  // CORS：允许本地前端开发端口直接调用
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204)
+    return res.end()
+  }
+  if (req.method === 'GET' && req.url === '/api/health') {
+    return sendJSON(res, 200, {
+      ok: true,
+      release:packageInfo.version,
+      llm: Boolean(LLM_API_BASE && LLM_API_KEY),
+      model: LLM_MODEL,
+      s2: Boolean(S2_API_KEY), // 无 key 也能用公共端点（共享限流，可能偶发失败）
+    })
+  }
+  if (req.method === 'POST' && req.url === '/api/papers/lookup') {
+    let raw = ''
+    req.on('data', chunk => {
+      raw += chunk
+      if (raw.length > 4096) req.destroy()
+    })
+    req.on('end', async () => {
+      let input
+      try { input = readPaperLookup(JSON.parse(raw)?.query) } catch {}
+      if (!input) return sendJSON(res, 400, {ok:false, reason:'bad_request'})
+      const result = await findPaper(input, {fields:S2_FIELDS,
+        headers:S2_API_KEY ? {'x-api-key':S2_API_KEY} : {}, mapPaper:mapS2Paper})
+      return sendJSON(res, 200, result)
+    })
+    return
+  }
+  if (req.method === 'POST' && req.url === '/api/papers/search') {
+    let raw = ''
+    req.on('data', (c) => {
+      raw += c
+      if (raw.length > 50_000) req.destroy()
+    })
+    req.on('end', async () => {
+      let body = null
       try {
-        const pathname = new URL(req.url,'http://localhost').pathname
-        const asset = /^\/assets\/([a-zA-Z0-9_.-]+\.(js|css))$/.exec(pathname)
-        if (asset) {
-          // 兼容三种布局：本地开发（dist/）、部署包（webdist/ 挂载或随包携带）
-          const candidates = [path.join(ROOT,'webdist','assets',asset[1]), path.join(ROOT,'dist','assets',asset[1]), path.join(ROOT,'assets',asset[1])]
-          const assetPath = candidates.find((c) => fs.existsSync(c))
-          if (!assetPath) return sendJSON(res,404,{ok:false,reason:'not_found'})
-          const content=fs.readFileSync(assetPath)
-          res.writeHead(200,{'Content-Type':asset[2]==='js'?'text/javascript; charset=utf-8':'text/css; charset=utf-8',
-            'Cache-Control':'public, max-age=31536000, immutable'})
-          return res.end(content)
-        }
-        if (path.extname(pathname)) return sendJSON(res,404,{ok:false,reason:'not_found'})
-        const mounted = path.join(ROOT,'webdist','index.html')
-        const html = fs.readFileSync(fs.existsSync(mounted) ? mounted : path.join(ROOT,'dist','index.html'))
-        res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store' })
-        return res.end(html)
+        body = JSON.parse(raw)
       } catch {
-        return sendJSON(res, 404, { ok: false, reason: 'not_found' })
+        return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
       }
+      const input = validateSearchInput(body)
+      if (!input) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
+      try {
+        const r = await runSearchBranch(input.query, input.yearFrom,
+          body.structured===true ? ['Semantic Scholar','OpenAlex'] : ['Semantic Scholar'])
+        const status={query:input.query,ok:r.ok,reason:r.reason ?? null,count:r.papers?.length || 0,provider:r.provider,attempts:r.attempts}
+        if (!r.ok) return sendJSON(res, 200, { ok: false, reason: r.reason,queries:[status] })
+        return sendJSON(res, 200, { ok: true, source: r.provider, total: r.total, papers: r.papers,queries:[status] })
+      } catch (e) {
+        const reason = e.name === 'AbortError' ? 'search_timeout' : `search_error:${e.message}`
+        console.log(`[server] /api/papers/search 失败：${reason}`)
+        return sendJSON(res, 200, { ok: false, reason })
+      }
+    })
+    return
+  }
+  // 双查询检索：主查询 + 补充查询（方法名+数据集名+baseline），轮询交错合并去重。
+  // 两路独立记录结果；任一路有论文即可返回，并保留另一路的错误状态
+  if (req.method === 'POST' && req.url === '/api/papers/search-multi') {
+    let raw = ''
+    req.on('data', (c) => {
+      raw += c
+      if (raw.length > 50_000) req.destroy()
+    })
+    req.on('end', async () => {
+      let body = null
+      try {
+        body = JSON.parse(raw)
+      } catch {
+        return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
+      }
+      const queries = Array.isArray(body?.queries)
+        ? body.queries.filter((q) => typeof q === 'string' && q.trim().length >= 2 && q.trim().length <= 200).map((q) => q.trim()).slice(0, 2)
+        : []
+      if (!queries.length) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
+      let yearFrom = null
+      if (body.yearFrom != null) {
+        const y = Number(body.yearFrom)
+        if (Number.isInteger(y) && y >= 1990 && y <= 2030) yearFrom = y
+      }
+      try {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+        const results = []
+        for (const [i, q] of queries.entries()) {
+          if (i > 0 && (body.structured!==true || results[0].provider==='OpenAlex')) await sleep(1500)
+          const providers = body.structured===true
+            ? (i===0 ? ['Semantic Scholar','OpenAlex'] : ['OpenAlex','Semantic Scholar'])
+            : ['Semantic Scholar']
+          results.push(await runSearchBranch(q,yearFrom,providers))
+        }
+        const queriesStatus = queries.map((q, i) => ({
+          query: q,
+          ok: results[i].ok,
+          reason: results[i].reason ?? null,
+          count: results[i].ok ? results[i].papers.length : 0,
+          provider: results[i].provider,
+          attempts: results[i].attempts,
+        }))
+        const partial=results.some(result=>!result.ok)
+        const failure=results.find(result=>!result.ok)
+        const merge = body.structured===true ? mergeRankedSearches : mergeS2Searches
+        const papers=merge(results[0]?.papers || [], results[1]?.papers || [])
+        if (!papers.length && failure) {
+          return sendJSON(res,200,{ok:false,reason:failure.reason,queries:queriesStatus,partial})
+        }
+        return sendJSON(res, 200, { ok: true, source: 'semanticscholar', queries: queriesStatus, partial, total: papers.length, papers })
+      } catch (e) {
+        const reason = e.name === 'AbortError' ? 'search_timeout' : `search_error:${e.message}`
+        console.log(`[server] /api/papers/search-multi 失败：${reason}`)
+        return sendJSON(res, 200, { ok: false, reason })
+      }
+    })
+    return
+  }
+  // 「问这篇论文」：材料 = 论文信息 + 目标条件 + 已保存证据（前端传入），失败不阻塞详情浏览
+  if (req.method === 'POST' && req.url === '/api/papers/ask') {
+    let raw = ''
+    req.on('data', (c) => {
+      raw += c
+      if (raw.length > 200_000) req.destroy()
+    })
+    req.on('end', async () => {
+      let body = null
+      try {
+        body = JSON.parse(raw)
+      } catch {
+        return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
+      }
+      const paper = body?.paper
+      const question = typeof body?.question === 'string' ? body.question.trim() : ''
+      if (!paper?.title || !question || question.length > 600) return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
+      const autoEv = body.autoEvidence || null
+      const sources = buildAskSources(paper, autoEv)
+      const messages = [
+        { role: 'system', content: QA_SYSTEM_PROMPT },
+        { role: 'user', content: buildAskPrompt({ paper, autoEv, human: body.humanEvidence || null, target: body.target || {}, question, sources }) },
+      ]
+      try {
+        const answer = await callLLM(messages, QA_TIMEOUT_MS, false)
+        return sendJSON(res, 200, { ok: true, answer: answer.trim(), sources })
+      } catch (e) {
+        const reason = e.code === 'NO_KEY' ? 'llm_not_configured' : e.name === 'AbortError' ? 'llm_timeout' : `llm_error:${e.message}`
+        console.log(`[server] /api/papers/ask 失败：${reason}（论文：${String(paper.title).slice(0, 40)}）`)
+        return sendJSON(res, 200, { ok: false, reason })
+      }
+    })
+    return
+  }
+  if (req.method === 'POST' && req.url === '/api/parse') {
+    let raw = ''
+    req.on('data', (c) => {
+      raw += c
+      if (raw.length > 200_000) req.destroy()
+    })
+    req.on('end', async () => {
+      let body = null
+      try {
+        body = JSON.parse(raw)
+      } catch {
+        return sendJSON(res, 400, { ok: false, reason: 'bad_json' })
+      }
+      if (!body || typeof body.text !== 'string') {
+        return sendJSON(res, 400, { ok: false, reason: 'bad_request' })
+      }
+      try {
+        const result = await handleParse(body)
+        return sendJSON(res, 200, result)
+      } catch (e) {
+        const reason =
+          e.code === 'NO_KEY'
+            ? 'no_api_key'
+            : e.name === 'AbortError'
+              ? 'llm_timeout'
+              : e.message === 'invalid_json' || e.message === 'invalid_shape'
+                ? 'invalid_output'
+                : `llm_error:${e.message}`
+        console.log(`[server] /api/parse 回退：${reason}`)
+        return sendJSON(res, 200, { ok: false, reason })
+      }
+    })
+    return
+  }
+  if (req.method === 'POST' && ['/api/evidence/find','/api/evidence/condition'].includes(req.url)) {
+    let raw = ''
+    req.on('data', (c) => (raw += c))
+    req.on('end', async () => {
+      try {
+        const body = JSON.parse(raw || '{}')
+        const result = req.url === '/api/evidence/condition'
+          ? {ok:true, ...await targetedLookup(body,fetchTextLimited,handleEvidenceFind)}
+          : await handleEvidenceFind(body)
+        return sendJSON(res, 200, result)
+      } catch (e) {
+        const reason = e.name === 'AbortError' ? 'evidence_timeout' : `evidence_error:${e.message}`
+        console.log(`[server] /api/evidence/find 失败：${reason}`)
+        return sendJSON(res, 200, { ok: false, reason })
+      }
+    })
+    return
+  }
+  // FunctionWeb can mount webdist separately. A standard Vite build also runs from this process.
+  if (req.method === 'GET' && !req.url.startsWith('/api/')) {
+    try {
+      const pathname = new URL(req.url,'http://localhost').pathname
+      const asset = /^\/assets\/([a-zA-Z0-9_.-]+\.(js|css))$/.exec(pathname)
+      if (asset) {
+        // 兼容三种布局：本地开发（dist/）、部署包（webdist/ 挂载或随包携带）
+        const candidates = [path.join(ROOT,'webdist','assets',asset[1]), path.join(ROOT,'dist','assets',asset[1]), path.join(ROOT,'assets',asset[1])]
+        const assetPath = candidates.find((c) => fs.existsSync(c))
+        if (!assetPath) return sendJSON(res,404,{ok:false,reason:'not_found'})
+        const content=fs.readFileSync(assetPath)
+        res.writeHead(200,{'Content-Type':asset[2]==='js'?'text/javascript; charset=utf-8':'text/css; charset=utf-8',
+          'Cache-Control':'public, max-age=31536000, immutable'})
+        return res.end(content)
+      }
+      if (path.extname(pathname)) return sendJSON(res,404,{ok:false,reason:'not_found'})
+      const mounted = path.join(ROOT,'webdist','index.html')
+      const html = fs.readFileSync(fs.existsSync(mounted) ? mounted : path.join(ROOT,'dist','index.html'))
+      res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store' })
+      return res.end(html)
+    } catch {
+      return sendJSON(res, 404, { ok: false, reason: 'not_found' })
     }
-    sendJSON(res, 404, { ok: false, reason: 'not_found' })
-  })
+  }
+  sendJSON(res, 404, { ok: false, reason: 'not_found' })
 }
 
 // ---------- 复现证据自动查询：公开项目页 / README / 仓库元数据，LLM 结构化提取 + 出处校验 ----------
@@ -782,9 +784,9 @@ export function createServer() {
 const EVIDENCE_CACHE = new Map()
 const EVIDENCE_TTL_MS = 30 * 60 * 1000
 // 证据缓存持久化：服务重启后保留已核对条目（按 TTL 过滤），避免批量查证重复消耗 GitHub 限流配额
-const EVIDENCE_CACHE_PATH = path.join(__dirname, 'evidence-cache.json')
+const EVIDENCE_CACHE_PATH = process.env.VERCEL ? null : path.join(__dirname, 'evidence-cache.json')
 try {
-  const rawCache = JSON.parse(fs.readFileSync(EVIDENCE_CACHE_PATH, 'utf8'))
+  const rawCache = EVIDENCE_CACHE_PATH ? JSON.parse(fs.readFileSync(EVIDENCE_CACHE_PATH, 'utf8')) : {}
   for (const [k, v] of Object.entries(rawCache)) {
     if (v?.ts && Date.now() - v.ts < EVIDENCE_TTL_MS) EVIDENCE_CACHE.set(k, v)
   }
@@ -792,7 +794,7 @@ try {
 } catch {}
 let evidenceCacheSaveTimer = null
 function persistEvidenceCache() {
-  if (evidenceCacheSaveTimer) return
+  if (!EVIDENCE_CACHE_PATH || evidenceCacheSaveTimer) return
   evidenceCacheSaveTimer = setTimeout(() => {
     evidenceCacheSaveTimer = null
     try {
